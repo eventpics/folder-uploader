@@ -147,7 +147,18 @@ void main() {
     }
     controllers.clear();
     await Future<void>.delayed(const Duration(milliseconds: 60));
-    await root.delete(recursive: true);
+    // Windows refuses to delete a file while its last write is still being closed.
+    for (var attempt = 1; ; attempt++) {
+      try {
+        await root.delete(recursive: true);
+        break;
+      } on FileSystemException {
+        if (attempt == 20) {
+          rethrow;
+        }
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      }
+    }
   });
 
   test('uploads files that arrived while the app was closed, each only once', () async {
