@@ -238,4 +238,8 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get withoutSubfolders => 'ohne Unterordner';
+
+  @override
+  String get errorEventMissing =>
+      'Das gewählte Event wurde nicht gefunden. Bitte wähle in der Einrichtung ein anderes.';
 }

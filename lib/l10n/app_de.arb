@@ -94,5 +94,6 @@
   "summaryFolder": "Ordner",
   "summaryFiles": "Dateien",
   "withSubfolders": "mit Unterordnern",
-  "withoutSubfolders": "ohne Unterordner"
+  "withoutSubfolders": "ohne Unterordner",
+  "errorEventMissing": "Das gewählte Event wurde nicht gefunden. Bitte wähle in der Einrichtung ein anderes."
 }

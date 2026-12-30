@@ -238,4 +238,8 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get withoutSubfolders => 'sin subcarpetas';
+
+  @override
+  String get errorEventMissing =>
+      'No se ha encontrado el evento elegido. Elige otro en la preparación.';
 }

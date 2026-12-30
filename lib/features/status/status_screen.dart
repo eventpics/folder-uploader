@@ -70,6 +70,30 @@ class StatusScreen extends StatelessWidget {
               ),
               const SizedBox(height: 12),
             ],
+            if (controller.lastError == errEventMissing) ...[
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.errorEventMissing,
+                        style: TextStyle(color: Theme.of(context).colorScheme.error),
+                      ),
+                      const SizedBox(height: 12),
+                      _actionButton(
+                        FilledButton(
+                          onPressed: () => _openSetup(context),
+                          child: Text(l10n.setupTitle),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+            ],
             if (controller.isWaitingForStorage) ...[
               Card(
                 child: Padding(
@@ -113,16 +137,7 @@ class StatusScreen extends StatelessWidget {
                       const SizedBox(height: 12),
                       _actionButton(
                         FilledButton(
-                          onPressed: () {
-                            Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) => SetupSettingsPage(
-                                  controller: controller,
-                                  onLocaleChanged: onLocaleChanged,
-                                ),
-                              ),
-                            );
-                          },
+                          onPressed: () => _openSetup(context),
                           child: Text(l10n.setupTitle),
                         ),
                       ),
@@ -234,6 +249,15 @@ class StatusScreen extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+
+  void _openSetup(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            SetupSettingsPage(controller: controller, onLocaleChanged: onLocaleChanged),
+      ),
     );
   }
 

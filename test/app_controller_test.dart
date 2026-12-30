@@ -28,10 +28,12 @@ class FakeApi extends EventpicsApiClient {
   int urlRequests = 0;
   int failingPuts = 0;
   int? freeBytes;
+  final events = {'A', 'B'};
 
   @override
   Future<List<EventpicsEvent>> fetchEventsAndAlbums({required String apiKey}) async => [
-    EventpicsEvent(title: 'Wedding', linkId: 'A', albums: const [], freeBytes: freeBytes),
+    for (final id in events)
+      EventpicsEvent(title: id == 'A' ? 'Wedding' : 'Party', linkId: id, albums: const [], freeBytes: freeBytes),
   ];
 
   @override
@@ -44,6 +46,17 @@ class FakeApi extends EventpicsApiClient {
     String? albumId,
   }) async {
     urlRequests++;
+    if (!events.contains(linkId)) {
+      final request = RequestOptions(method: 'POST');
+      throw DioException(
+        requestOptions: request,
+        response: Response(
+          requestOptions: request,
+          statusCode: 404,
+          data: {'error': 'Event not found.'},
+        ),
+      );
+    }
     final free = freeBytes;
     if (free != null && fileSize > free) {
       final request = RequestOptions(method: 'POST');
@@ -339,6 +352,31 @@ void main() {
     await waitFor(() => api.uploads.length == 2);
     await settle();
     expect(api.uploads, ['B/b.jpg', 'A/a.jpg']);
+  });
+
+  test('files of a deleted event are offered to the next one', () async {
+    final app = await launch();
+    await start(app);
+    await settle();
+    api.events.remove('A');
+    write('1.jpg');
+    await waitFor(() => app.lastError == errEventMissing);
+    expect(app.isWatching, isFalse);
+    expect(app.recentItems, isEmpty);
+
+    await app.saveSettings(app.settings.copyWith(linkId: 'B'));
+    expect(app.lastError, isNull);
+    await start(app, ExistingFilesChoice.upload);
+    expect(questions, 1);
+    await waitFor(() => api.uploads.length == 1);
+    expect(api.uploads, ['B/1.jpg']);
+  });
+
+  test('a deleted event is noticed at the start, without any file', () async {
+    api.events.remove('A');
+    final app = await launch();
+    await start(app);
+    await waitFor(() => app.lastError == errEventMissing && !app.isWatching);
   });
 
   test('a file that is still being written is uploaded once', () async {

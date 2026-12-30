@@ -238,4 +238,8 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get withoutSubfolders => 'sans sous-dossiers';
+
+  @override
+  String get errorEventMissing =>
+      'L’événement choisi est introuvable. Veuillez en choisir un autre dans la configuration.';
 }

@@ -30,6 +30,8 @@ class ReadyController extends AppController {
   @override
   bool get hasFailedUploads => true;
   @override
+  String? get lastError => errEventMissing;
+  @override
   int? get freeBytes => 123 * 1024 * 1024;
 }
 

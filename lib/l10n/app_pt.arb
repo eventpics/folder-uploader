@@ -94,5 +94,6 @@
   "summaryFolder": "Pasta",
   "summaryFiles": "Ficheiros",
   "withSubfolders": "com subpastas",
-  "withoutSubfolders": "sem subpastas"
+  "withoutSubfolders": "sem subpastas",
+  "errorEventMissing": "O evento escolhido não foi encontrado. Escolha outro na configuração."
 }

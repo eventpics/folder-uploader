@@ -94,5 +94,6 @@
   "summaryFolder": "Carpeta",
   "summaryFiles": "Archivos",
   "withSubfolders": "con subcarpetas",
-  "withoutSubfolders": "sin subcarpetas"
+  "withoutSubfolders": "sin subcarpetas",
+  "errorEventMissing": "No se ha encontrado el evento elegido. Elige otro en la preparación."
 }

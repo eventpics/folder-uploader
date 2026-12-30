@@ -26,6 +26,7 @@ const _errFileTooLarge = 'err_file_too_large';
 const _errFileNotReady = 'err_file_not_ready';
 const _errConnection = 'err_connection';
 const _errStorageFull = 'err_storage_full';
+const errEventMissing = 'err_event_missing';
 
 /// Same limit as the server (getUploadUrl).
 const _maxFileSizeBytes = 95 * 1024 * 1024;
@@ -415,6 +416,10 @@ class AppController extends ChangeNotifier {
         );
         return;
       }
+      if (_isEventMissing(error)) {
+        await _onEventMissing(item.linkId);
+        return;
+      }
       // A rejected request will be rejected again, for example an unsupported file.
       final rejected =
           error is DioException &&
@@ -468,15 +473,38 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Shows the free storage and the titles before the first upload. Only a display, so errors do not matter.
+  /// Shows the free storage and the titles before the first upload, and notices a deleted event.
   Future<void> _loadEvents(String apiKey) async {
+    final linkId = _settings.linkId!;
     try {
       final events = await _apiClient.fetchEventsAndAlbums(apiKey: apiKey);
       if (!_disposed) {
         updateEvents(events);
+        if (linkId == _settings.linkId && !events.any((event) => event.linkId == linkId)) {
+          await _onEventMissing(linkId);
+        }
       }
     } catch (_) {
       // The uploads report connection and API key problems themselves.
+    }
+  }
+
+  bool _isEventMissing(Object error) {
+    if (error is! DioException || error.response?.statusCode != 404) {
+      return false;
+    }
+    final data = error.response?.data;
+    return data is Map && data['error'] == 'Event not found.';
+  }
+
+  /// The event was deleted, so its files can never arrive there. They are not in any history, so
+  /// they are offered again once another event is chosen.
+  Future<void> _onEventMissing(String linkId) async {
+    _queueRepository.removeOpenItems(linkId);
+    if (linkId == _settings.linkId) {
+      await pauseWatching();
+      _lastError = errEventMissing;
+      notifyListeners();
     }
   }
 

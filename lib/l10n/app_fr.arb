@@ -94,5 +94,6 @@
   "summaryFolder": "Dossier",
   "summaryFiles": "Fichiers",
   "withSubfolders": "avec sous-dossiers",
-  "withoutSubfolders": "sans sous-dossiers"
+  "withoutSubfolders": "sans sous-dossiers",
+  "errorEventMissing": "L’événement choisi est introuvable. Veuillez en choisir un autre dans la configuration."
 }

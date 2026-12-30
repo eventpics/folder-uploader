@@ -510,6 +510,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'without subfolders'**
   String get withoutSubfolders;
+
+  /// No description provided for @errorEventMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The chosen event was not found. Please choose another one in the setup.'**
+  String get errorEventMissing;
 }
 
 class _AppLocalizationsDelegate

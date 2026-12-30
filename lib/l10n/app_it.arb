@@ -94,5 +94,6 @@
   "summaryFolder": "Cartella",
   "summaryFiles": "File",
   "withSubfolders": "con sottocartelle",
-  "withoutSubfolders": "senza sottocartelle"
+  "withoutSubfolders": "senza sottocartelle",
+  "errorEventMissing": "L’evento scelto non è stato trovato. Scegline un altro nella configurazione."
 }

@@ -237,4 +237,8 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get withoutSubfolders => 'sem subpastas';
+
+  @override
+  String get errorEventMissing =>
+      'O evento escolhido não foi encontrado. Escolha outro na configuração.';
 }

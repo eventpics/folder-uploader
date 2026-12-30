@@ -110,6 +110,14 @@ class UploadQueueRepository extends ChangeNotifier {
     }
   }
 
+  /// Forgets all files of an event that are not uploaded yet.
+  void removeOpenItems(String linkId) {
+    _itemsByKey.removeWhere(
+      (_, item) => item.linkId == linkId && item.status != UploadStatus.done,
+    );
+    notifyListeners();
+  }
+
   void setUploadUrl(String key, Uri uploadUrl) {
     final item = _itemsByKey[key];
     if (item != null) {
