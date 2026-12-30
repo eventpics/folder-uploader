@@ -1,0 +1,86 @@
+{
+  "@@locale": "it",
+  "appTitle": "EventPics Folder Uploader",
+  "tabStatus": "Stato",
+  "drawerSettings": "Impostazioni",
+  "settingsTitle": "Impostazioni",
+  "setupTitle": "Configurazione",
+  "setupSubtitle": "Cartella, API key ed evento",
+  "watchFolderLabel": "Cartella monitorata",
+  "chooseFolder": "Scegli cartella",
+  "includeSubfolders": "Includi sottocartelle",
+  "photos": "Foto",
+  "videos": "Video",
+  "apiKeyLabel": "API key",
+  "targetEvent": "Evento di destinazione",
+  "targetAlbumOptional": "Album di destinazione (facoltativo)",
+  "loadEvents": "Carica eventi",
+  "watchingStatus": "Stato del monitoraggio",
+  "watchingPaused": "In pausa",
+  "watchingActive": "Monitoraggio attivo",
+  "startWatching": "Avvia",
+  "pauseWatching": "Metti in pausa",
+  "queueCounters": "File in coda",
+  "queued": "In attesa",
+  "uploading": "In caricamento",
+  "done": "Completati",
+  "failed": "Non riusciti",
+  "lastItems": "Ultimi caricamenti",
+  "noItems": "Ancora nessun caricamento",
+  "errorPrefix": "Errore",
+  "saveSettings": "Salva impostazioni",
+  "settingsSaved": "Impostazioni salvate",
+  "fetchEventsFailed": "Impossibile caricare gli eventi",
+  "setupIncompleteTitle": "Configurazione non completata",
+  "retryFailed": "Riprova quelli non riusciti",
+  "statusAutoRetryAt": "nuovo tentativo alle {time}",
+  "@statusAutoRetryAt": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "statusMaxRetriesReached": "numero massimo di tentativi raggiunto",
+  "errorMissingSetup": "Manca la cartella monitorata, la API key o l’evento di destinazione.",
+  "errorWatchFolderMissing": "La cartella monitorata non esiste.",
+  "errorWatchFolderNoAccess": "Nessun accesso alla cartella monitorata. Scegli di nuovo la cartella.",
+  "errorNoFileTypesSelected": "Nessun tipo di file selezionato.",
+  "errorMissingApiKey": "Manca la API key. Inserisci la tua API key.",
+  "errorApiKeyDisabled": "La API key è disattivata.",
+  "errorApiKeyInvalid": "API key non valida. Controllala.",
+  "errorTooManyRequests": "Troppe richieste. Attendi un momento e riprova.",
+  "errorServerTryLater": "Errore del server EventPics. Riprova più tardi.",
+  "errorApiConnection": "Impossibile raggiungere l’API. Controlla la connessione a Internet.",
+  "errorLoadEventsCheckInput": "Impossibile caricare gli eventi. Controlla i dati inseriti.",
+  "language": "Lingua",
+  "existingFilesTitle": "Nella cartella ci sono già dei file",
+  "existingFilesBody": "{count, plural, one{In questa cartella c’è 1 file non ancora caricato in questo evento. Vuoi caricare anche questo?} other{In questa cartella ci sono {count} file non ancora caricati in questo evento. Vuoi caricare anche questi?}}",
+  "@existingFilesBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "existingFilesUpload": "Carica anche i file presenti",
+  "existingFilesSkip": "Solo nuovi file",
+  "cancel": "Annulla",
+  "errorFileTooLarge": "Il file supera i 95 MB.",
+  "errorFileNotReady": "Il file è ancora in fase di scrittura.",
+  "autostartTitle": "Avvia con il computer",
+  "autostartSubtitle": "Apre l’app dopo l’accesso. Se il monitoraggio era attivo, riprende da solo.",
+  "storageFullTitle": "Lo spazio dell’evento è esaurito",
+  "storageFullBody": "I file sono in attesa e verranno caricati appena ci sarà di nuovo spazio.",
+  "retryNow": "Riprova ora",
+  "freeStorage": "Spazio libero: {size}",
+  "@freeStorage": {
+    "placeholders": {
+      "size": {}
+    }
+  },
+  "freeStorageLow": "Restano solo {size} di spazio",
+  "@freeStorageLow": {
+    "placeholders": {
+      "size": {}
+    }
+  }
+}

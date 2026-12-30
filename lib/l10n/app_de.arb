@@ -1,11 +1,11 @@
 {
   "@@locale": "de",
   "appTitle": "EventPics Folder Uploader",
-  "tabSetup": "Setup",
   "tabStatus": "Status",
   "drawerSettings": "Einstellungen",
   "settingsTitle": "Einstellungen",
   "setupTitle": "Einrichtung",
+  "setupSubtitle": "Ordner, API-Schlüssel und Event",
   "watchFolderLabel": "Überwachter Ordner",
   "chooseFolder": "Ordner wählen",
   "includeSubfolders": "Unterordner einbeziehen",
@@ -52,8 +52,6 @@
   "errorApiConnection": "Keine Verbindung zur API. Bitte Internetverbindung prüfen.",
   "errorLoadEventsCheckInput": "Events konnten nicht geladen werden. Bitte Eingaben prüfen.",
   "language": "Sprache",
-  "english": "Englisch",
-  "german": "Deutsch",
   "existingFilesTitle": "Im Ordner liegen schon Dateien",
   "existingFilesBody": "{count, plural, one{In diesem Ordner liegt 1 Datei, die noch nicht in dieses Event hochgeladen wurde. Soll sie auch hochgeladen werden?} other{In diesem Ordner liegen {count} Dateien, die noch nicht in dieses Event hochgeladen wurden. Sollen sie auch hochgeladen werden?}}",
   "@existingFilesBody": {

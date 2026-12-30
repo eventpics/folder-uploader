@@ -3,6 +3,7 @@ import 'package:eventpics_folder_uploader/features/settings/autostart_tile.dart'
 import 'package:eventpics_folder_uploader/features/settings/language_settings_page.dart';
 import 'package:eventpics_folder_uploader/features/settings/setup_settings_page.dart';
 import 'package:eventpics_folder_uploader/l10n/app_localizations.dart';
+import 'package:eventpics_folder_uploader/l10n/language_names.dart';
 import 'package:flutter/material.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -35,7 +36,9 @@ class SettingsPage extends StatelessWidget {
                   child: ListTile(
                     leading: const Icon(Icons.language),
                     title: Text(l10n.language),
-                    subtitle: Text('${l10n.english} / ${l10n.german}'),
+                    subtitle: Text(
+                      languageNames[Localizations.localeOf(context).languageCode] ?? '',
+                    ),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () {
                       Navigator.of(context).push(
@@ -54,7 +57,7 @@ class SettingsPage extends StatelessWidget {
                   child: ListTile(
                     leading: const Icon(Icons.tune),
                     title: Text(l10n.setupTitle),
-                    subtitle: Text(l10n.tabSetup),
+                    subtitle: Text(l10n.setupSubtitle),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () {
                       Navigator.of(context).push(

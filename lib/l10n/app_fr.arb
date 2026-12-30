@@ -1,0 +1,86 @@
+{
+  "@@locale": "fr",
+  "appTitle": "EventPics Folder Uploader",
+  "tabStatus": "État",
+  "drawerSettings": "Paramètres",
+  "settingsTitle": "Paramètres",
+  "setupTitle": "Configuration",
+  "setupSubtitle": "Dossier, clé API et événement",
+  "watchFolderLabel": "Dossier surveillé",
+  "chooseFolder": "Choisir un dossier",
+  "includeSubfolders": "Inclure les sous-dossiers",
+  "photos": "Photos",
+  "videos": "Vidéos",
+  "apiKeyLabel": "Clé API",
+  "targetEvent": "Événement cible",
+  "targetAlbumOptional": "Album cible (facultatif)",
+  "loadEvents": "Charger les événements",
+  "watchingStatus": "État de la surveillance",
+  "watchingPaused": "En pause",
+  "watchingActive": "Surveillance active",
+  "startWatching": "Démarrer",
+  "pauseWatching": "Mettre en pause",
+  "queueCounters": "Fichiers en file d’attente",
+  "queued": "En attente",
+  "uploading": "En cours d’envoi",
+  "done": "Terminés",
+  "failed": "Échoués",
+  "lastItems": "Derniers envois",
+  "noItems": "Aucun envoi pour l’instant",
+  "errorPrefix": "Erreur",
+  "saveSettings": "Enregistrer les paramètres",
+  "settingsSaved": "Paramètres enregistrés",
+  "fetchEventsFailed": "Impossible de charger les événements",
+  "setupIncompleteTitle": "Configuration incomplète",
+  "retryFailed": "Réessayer les envois échoués",
+  "statusAutoRetryAt": "nouvel essai à {time}",
+  "@statusAutoRetryAt": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "statusMaxRetriesReached": "nombre maximal d’essais atteint",
+  "errorMissingSetup": "Il manque le dossier surveillé, la clé API ou l’événement cible.",
+  "errorWatchFolderMissing": "Le dossier surveillé n’existe pas.",
+  "errorWatchFolderNoAccess": "Pas d’accès au dossier surveillé. Veuillez choisir à nouveau le dossier.",
+  "errorNoFileTypesSelected": "Aucun type de fichier sélectionné.",
+  "errorMissingApiKey": "Clé API manquante. Veuillez saisir votre clé API.",
+  "errorApiKeyDisabled": "La clé API est désactivée.",
+  "errorApiKeyInvalid": "Clé API non valide. Veuillez la vérifier.",
+  "errorTooManyRequests": "Trop de requêtes. Veuillez patienter un instant, puis réessayer.",
+  "errorServerTryLater": "Erreur du serveur EventPics. Veuillez réessayer plus tard.",
+  "errorApiConnection": "Impossible de joindre l’API. Veuillez vérifier votre connexion Internet.",
+  "errorLoadEventsCheckInput": "Impossible de charger les événements. Veuillez vérifier votre saisie.",
+  "language": "Langue",
+  "existingFilesTitle": "Le dossier contient déjà des fichiers",
+  "existingFilesBody": "{count, plural, one{Ce dossier contient {count} fichier qui n’a pas encore été envoyé dans cet événement. L’envoyer aussi ?} other{Ce dossier contient {count} fichiers qui n’ont pas encore été envoyés dans cet événement. Les envoyer aussi ?}}",
+  "@existingFilesBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "existingFilesUpload": "Envoyer aussi les fichiers existants",
+  "existingFilesSkip": "Nouveaux fichiers uniquement",
+  "cancel": "Annuler",
+  "errorFileTooLarge": "Le fichier dépasse 95 Mo.",
+  "errorFileNotReady": "Le fichier est encore en cours d’écriture.",
+  "autostartTitle": "Démarrer avec l’ordinateur",
+  "autostartSubtitle": "Ouvre l’application après l’ouverture de session. Si la surveillance était active, elle reprend toute seule.",
+  "storageFullTitle": "Le stockage de l’événement est plein",
+  "storageFullBody": "Les fichiers sont en attente et seront envoyés dès qu’il y aura de nouveau de la place.",
+  "retryNow": "Réessayer maintenant",
+  "freeStorage": "Stockage libre : {size}",
+  "@freeStorage": {
+    "placeholders": {
+      "size": {}
+    }
+  },
+  "freeStorageLow": "Plus que {size} de stockage libre",
+  "@freeStorageLow": {
+    "placeholders": {
+      "size": {}
+    }
+  }
+}

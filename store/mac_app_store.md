@@ -55,6 +55,94 @@ EventPics Folder Uploader überwacht einen Ordner auf deinem Mac und lädt neue 
 
 Du brauchst ein EventPics-Konto und den API-Schlüssel dazu. Du findest ihn in der EventPics-App oder in der Web-App unter „Einstellungen“, „API-Schlüssel-Verwaltung“.
 
+## Español
+
+**Subtitle:** Del fotomatón a tu evento
+
+**Keywords:** fotomatón,photobooth,cabina de fotos,carpeta,subir,fotos,boda,fotógrafo,galería,automático
+
+**Description**
+
+EventPics Folder Uploader vigila una carpeta de tu Mac y sube las fotos y los vídeos nuevos a tu evento de EventPics. Funciona con cualquier software de fotomatón, programa de cámara o exportación que guarde sus archivos en una carpeta.
+
+• Elige una carpeta, con o sin subcarpetas
+• Elige el evento y, si quieres, un álbum
+• Los archivos nuevos se suben en cuanto están escritos por completo
+• Los archivos añadidos con la app cerrada o en pausa se suben cuando vuelves a iniciar la vigilancia
+• Al abrir la app, la vigilancia continúa sola. Si quieres, la app se inicia con tu Mac
+• Tu Mac no entra en reposo mientras la vigilancia está activa
+• Cada archivo se sube una sola vez por evento
+• JPG, PNG, HEIC, WebP, MP4 y MOV, hasta 95 MB por archivo
+• La fecha se toma de la propia foto
+
+Necesitas una cuenta de EventPics y su API key. La encontrarás en la app o en la web app de EventPics, en «Configuración», «Gestión de API Key».
+
+## Français
+
+**Subtitle:** Du photobooth à l’événement
+
+**Keywords:** photobooth,borne photo,photomaton,dossier,photos,mariage,photographe,galerie,envoi,automatique
+
+**Description**
+
+EventPics Folder Uploader surveille un dossier de votre Mac et envoie les nouvelles photos et vidéos dans votre événement EventPics. L’application fonctionne avec tout logiciel de borne photo, outil de prise de vue ou export qui enregistre ses fichiers dans un dossier.
+
+• Choisissez un dossier, avec ou sans ses sous-dossiers
+• Choisissez l’événement et, si vous le souhaitez, un album
+• Les nouveaux fichiers sont envoyés dès qu’ils sont entièrement écrits
+• Les fichiers ajoutés pendant que l’application était fermée ou en pause sont envoyés à la reprise de la surveillance
+• À l’ouverture, la surveillance reprend toute seule. L’application peut aussi démarrer avec votre Mac
+• Votre Mac reste actif tant que la surveillance est en cours
+• Chaque fichier n’est envoyé qu’une seule fois par événement
+• JPG, PNG, HEIC, WebP, MP4 et MOV, jusqu’à 95 Mo par fichier
+• La date provient de la photo elle-même
+
+Il vous faut un compte EventPics et sa clé API. Vous la trouverez dans l’application ou la web app EventPics, sous « Paramètres », « Gestion de l'API Key ».
+
+## Italiano
+
+**Subtitle:** Dal photobooth all’evento
+
+**Keywords:** photobooth,cabina fotografica,cartella,caricare,foto,matrimonio,fotografo,galleria,automatico
+
+**Description**
+
+EventPics Folder Uploader monitora una cartella del tuo Mac e carica le nuove foto e i nuovi video nel tuo evento EventPics. Funziona con qualsiasi software per cabine fotografiche, programma per fotocamere o esportazione che salva i file in una cartella.
+
+• Scegli una cartella, con o senza sottocartelle
+• Scegli l’evento e, se vuoi, un album
+• I nuovi file vengono caricati appena sono stati scritti per intero
+• I file aggiunti con l’app chiusa o in pausa vengono caricati quando riavvii il monitoraggio
+• All’apertura il monitoraggio riprende da solo. Se vuoi, l’app si avvia con il Mac
+• Il Mac resta attivo finché il monitoraggio è in corso
+• Ogni file viene caricato una sola volta per evento
+• JPG, PNG, HEIC, WebP, MP4 e MOV, fino a 95 MB per file
+• La data viene presa dalla foto stessa
+
+Ti servono un account EventPics e la relativa API key. La trovi nell’app o nella web app EventPics, in «Impostazioni», «Gestione API Key».
+
+## Português
+
+**Subtitle:** Da cabine de fotos ao evento
+
+**Keywords:** photobooth,cabine de fotos,pasta,enviar,carregar,fotos,casamento,fotógrafo,galeria,automático
+
+**Description**
+
+O EventPics Folder Uploader monitoriza uma pasta do seu Mac e envia as novas fotos e os novos vídeos para o seu evento EventPics. Funciona com qualquer software de cabine de fotos, programa de câmara ou exportação que guarde os ficheiros numa pasta.
+
+• Escolha uma pasta, com ou sem subpastas
+• Escolha o evento e, se quiser, um álbum
+• Os ficheiros novos são enviados assim que estiverem totalmente escritos
+• Os ficheiros adicionados com a app fechada ou em pausa são enviados quando reiniciar a monitorização
+• Ao abrir a app, a monitorização continua sozinha. Se quiser, a app inicia com o Mac
+• O seu Mac não entra em repouso enquanto a monitorização estiver ativa
+• Cada ficheiro é enviado apenas uma vez por evento
+• JPG, PNG, HEIC, WebP, MP4 e MOV, até 95 MB por ficheiro
+• A data é retirada da própria foto
+
+Precisa de uma conta EventPics e da respetiva API key. Encontra-a na app ou na web app do EventPics, em «Configurações», «Gerenciamento de API Key».
+
 ## Review notes
 
 Needs a demo API key and a demo event. Steps: Settings, choose a folder, paste the key, "Load events", pick the event, save, "Start", then copy a photo into the folder.

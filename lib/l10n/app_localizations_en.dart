@@ -12,9 +12,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'EventPics Folder Uploader';
 
   @override
-  String get tabSetup => 'Setup';
-
-  @override
   String get tabStatus => 'Status';
 
   @override
@@ -25,6 +22,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupTitle => 'Setup';
+
+  @override
+  String get setupSubtitle => 'Folder, API key and event';
 
   @override
   String get watchFolderLabel => 'Watch folder';
@@ -157,12 +157,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get language => 'Language';
-
-  @override
-  String get english => 'English';
-
-  @override
-  String get german => 'German';
 
   @override
   String get existingFilesTitle => 'Files already in the folder';

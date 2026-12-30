@@ -1,11 +1,11 @@
 {
   "@@locale": "en",
   "appTitle": "EventPics Folder Uploader",
-  "tabSetup": "Setup",
   "tabStatus": "Status",
   "drawerSettings": "Settings",
   "settingsTitle": "Settings",
   "setupTitle": "Setup",
+  "setupSubtitle": "Folder, API key and event",
   "watchFolderLabel": "Watch folder",
   "chooseFolder": "Choose folder",
   "includeSubfolders": "Include subfolders",
@@ -52,8 +52,6 @@
   "errorApiConnection": "Could not reach the API. Please check your internet connection.",
   "errorLoadEventsCheckInput": "Could not load events. Please check your input.",
   "language": "Language",
-  "english": "English",
-  "german": "German",
   "existingFilesTitle": "Files already in the folder",
   "existingFilesBody": "{count, plural, one{There is 1 file in this folder that has not been uploaded to this event yet. Upload it too?} other{There are {count} files in this folder that have not been uploaded to this event yet. Upload them too?}}",
   "@existingFilesBody": {

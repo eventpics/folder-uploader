@@ -1,5 +1,6 @@
 import 'package:eventpics_folder_uploader/app/app_controller.dart';
 import 'package:eventpics_folder_uploader/l10n/app_localizations.dart';
+import 'package:eventpics_folder_uploader/l10n/language_names.dart';
 import 'package:flutter/material.dart';
 
 class LanguageSettingsPage extends StatefulWidget {
@@ -38,6 +39,7 @@ class _LanguageSettingsPageState extends State<LanguageSettingsPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final selectedLanguage = _selectedLanguage ?? Localizations.localeOf(context).languageCode;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.language)),
@@ -54,28 +56,17 @@ class _LanguageSettingsPageState extends State<LanguageSettingsPage> {
                 Card(
                   child: Column(
                     children: [
-                      RadioListTile<String>(
-                        value: 'en',
-                        groupValue: _selectedLanguage,
-                        title: Text(l10n.english),
-                        onChanged: (value) {
-                          if (value == null) {
-                            return;
-                          }
-                          _saveLanguage(value);
-                        },
-                      ),
-                      RadioListTile<String>(
-                        value: 'de',
-                        groupValue: _selectedLanguage,
-                        title: Text(l10n.german),
-                        onChanged: (value) {
-                          if (value == null) {
-                            return;
-                          }
-                          _saveLanguage(value);
-                        },
-                      ),
+                      for (final MapEntry(key: code, value: name) in languageNames.entries)
+                        RadioListTile<String>(
+                          value: code,
+                          groupValue: selectedLanguage,
+                          title: Text(name),
+                          onChanged: (value) {
+                            if (value != null) {
+                              _saveLanguage(value);
+                            }
+                          },
+                        ),
                     ],
                   ),
                 ),

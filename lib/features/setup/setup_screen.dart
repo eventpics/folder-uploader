@@ -70,7 +70,7 @@ class _SetupScreenState extends State<SetupScreen> {
   Future<void> _chooseFolder() async {
     try {
       final folder = await FilePicker.platform.getDirectoryPath(
-        dialogTitle: 'Select watch folder',
+        dialogTitle: AppLocalizations.of(context).chooseFolder,
         lockParentWindow: true,
       );
       if (folder == null) {
@@ -83,7 +83,7 @@ class _SetupScreenState extends State<SetupScreen> {
       });
     } catch (error) {
       setState(() {
-        _lastError = 'Folder selection failed: $error';
+        _lastError = AppLocalizations.of(context).errorWatchFolderNoAccess;
       });
     }
   }

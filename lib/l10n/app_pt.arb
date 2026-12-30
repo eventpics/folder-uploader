@@ -1,0 +1,86 @@
+{
+  "@@locale": "pt",
+  "appTitle": "EventPics Folder Uploader",
+  "tabStatus": "Estado",
+  "drawerSettings": "Definições",
+  "settingsTitle": "Definições",
+  "setupTitle": "Configuração",
+  "setupSubtitle": "Pasta, API key e evento",
+  "watchFolderLabel": "Pasta monitorizada",
+  "chooseFolder": "Escolher pasta",
+  "includeSubfolders": "Incluir subpastas",
+  "photos": "Fotos",
+  "videos": "Vídeos",
+  "apiKeyLabel": "API key",
+  "targetEvent": "Evento de destino",
+  "targetAlbumOptional": "Álbum de destino (opcional)",
+  "loadEvents": "Carregar eventos",
+  "watchingStatus": "Estado da monitorização",
+  "watchingPaused": "Em pausa",
+  "watchingActive": "A monitorizar",
+  "startWatching": "Iniciar",
+  "pauseWatching": "Pausar",
+  "queueCounters": "Ficheiros na fila",
+  "queued": "Em espera",
+  "uploading": "A enviar",
+  "done": "Concluídos",
+  "failed": "Falhados",
+  "lastItems": "Últimos envios",
+  "noItems": "Ainda sem envios",
+  "errorPrefix": "Erro",
+  "saveSettings": "Guardar definições",
+  "settingsSaved": "Definições guardadas",
+  "fetchEventsFailed": "Não foi possível carregar os eventos",
+  "setupIncompleteTitle": "Configuração por concluir",
+  "retryFailed": "Tentar novamente os falhados",
+  "statusAutoRetryAt": "nova tentativa às {time}",
+  "@statusAutoRetryAt": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "statusMaxRetriesReached": "número máximo de tentativas atingido",
+  "errorMissingSetup": "Falta a pasta monitorizada, a API key ou o evento de destino.",
+  "errorWatchFolderMissing": "A pasta monitorizada não existe.",
+  "errorWatchFolderNoAccess": "Sem acesso à pasta monitorizada. Escolha novamente a pasta.",
+  "errorNoFileTypesSelected": "Nenhum tipo de ficheiro selecionado.",
+  "errorMissingApiKey": "Falta a API key. Introduza a sua API key.",
+  "errorApiKeyDisabled": "A API key está desativada.",
+  "errorApiKeyInvalid": "API key inválida. Verifique a sua chave.",
+  "errorTooManyRequests": "Demasiados pedidos. Aguarde um momento e tente novamente.",
+  "errorServerTryLater": "Erro do servidor do EventPics. Tente novamente mais tarde.",
+  "errorApiConnection": "Não foi possível contactar a API. Verifique a sua ligação à Internet.",
+  "errorLoadEventsCheckInput": "Não foi possível carregar os eventos. Verifique os dados introduzidos.",
+  "language": "Idioma",
+  "existingFilesTitle": "A pasta já contém ficheiros",
+  "existingFilesBody": "{count, plural, one{Esta pasta contém 1 ficheiro que ainda não foi enviado para este evento. Enviar também?} other{Esta pasta contém {count} ficheiros que ainda não foram enviados para este evento. Enviar também?}}",
+  "@existingFilesBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "existingFilesUpload": "Enviar também os existentes",
+  "existingFilesSkip": "Apenas ficheiros novos",
+  "cancel": "Cancelar",
+  "errorFileTooLarge": "O ficheiro tem mais de 95 MB.",
+  "errorFileNotReady": "O ficheiro ainda está a ser escrito.",
+  "autostartTitle": "Iniciar com o computador",
+  "autostartSubtitle": "Abre a app depois de iniciar sessão. Se a monitorização estava ativa, continua sozinha.",
+  "storageFullTitle": "O armazenamento do evento está cheio",
+  "storageFullBody": "Os ficheiros aguardam e serão enviados assim que voltar a haver espaço.",
+  "retryNow": "Tentar agora",
+  "freeStorage": "Armazenamento livre: {size}",
+  "@freeStorage": {
+    "placeholders": {
+      "size": {}
+    }
+  },
+  "freeStorageLow": "Restam apenas {size} de armazenamento",
+  "@freeStorageLow": {
+    "placeholders": {
+      "size": {}
+    }
+  }
+}

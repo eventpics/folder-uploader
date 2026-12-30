@@ -49,7 +49,7 @@ class StatusScreen extends StatelessWidget {
                           onPressed: () async {
                             final folder =
                                 await FilePicker.platform.getDirectoryPath(
-                                  dialogTitle: 'Select watch folder',
+                                  dialogTitle: l10n.chooseFolder,
                                   lockParentWindow: true,
                                 );
                             if (folder == null) {

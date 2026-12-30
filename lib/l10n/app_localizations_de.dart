@@ -12,9 +12,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appTitle => 'EventPics Folder Uploader';
 
   @override
-  String get tabSetup => 'Setup';
-
-  @override
   String get tabStatus => 'Status';
 
   @override
@@ -25,6 +22,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupTitle => 'Einrichtung';
+
+  @override
+  String get setupSubtitle => 'Ordner, API-Schlüssel und Event';
 
   @override
   String get watchFolderLabel => 'Überwachter Ordner';
@@ -157,12 +157,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get language => 'Sprache';
-
-  @override
-  String get english => 'Englisch';
-
-  @override
-  String get german => 'Deutsch';
 
   @override
   String get existingFilesTitle => 'Im Ordner liegen schon Dateien';

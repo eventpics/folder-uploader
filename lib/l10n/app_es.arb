@@ -1,0 +1,86 @@
+{
+  "@@locale": "es",
+  "appTitle": "EventPics Folder Uploader",
+  "tabStatus": "Estado",
+  "drawerSettings": "Configuración",
+  "settingsTitle": "Configuración",
+  "setupTitle": "Preparación",
+  "setupSubtitle": "Carpeta, API key y evento",
+  "watchFolderLabel": "Carpeta vigilada",
+  "chooseFolder": "Elegir carpeta",
+  "includeSubfolders": "Incluir subcarpetas",
+  "photos": "Fotos",
+  "videos": "Vídeos",
+  "apiKeyLabel": "API key",
+  "targetEvent": "Evento de destino",
+  "targetAlbumOptional": "Álbum de destino (opcional)",
+  "loadEvents": "Cargar eventos",
+  "watchingStatus": "Estado de la vigilancia",
+  "watchingPaused": "En pausa",
+  "watchingActive": "Vigilando",
+  "startWatching": "Iniciar",
+  "pauseWatching": "Pausar",
+  "queueCounters": "Archivos en la cola",
+  "queued": "En espera",
+  "uploading": "Subiendo",
+  "done": "Subidos",
+  "failed": "Con error",
+  "lastItems": "Últimas subidas",
+  "noItems": "Aún no hay subidas",
+  "errorPrefix": "Error",
+  "saveSettings": "Guardar configuración",
+  "settingsSaved": "Configuración guardada",
+  "fetchEventsFailed": "No se pudieron cargar los eventos",
+  "setupIncompleteTitle": "Falta completar la preparación",
+  "retryFailed": "Reintentar los fallidos",
+  "statusAutoRetryAt": "nuevo intento a las {time}",
+  "@statusAutoRetryAt": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "statusMaxRetriesReached": "se alcanzó el máximo de intentos",
+  "errorMissingSetup": "Falta la carpeta vigilada, la API key o el evento de destino.",
+  "errorWatchFolderMissing": "La carpeta vigilada no existe.",
+  "errorWatchFolderNoAccess": "Sin acceso a la carpeta vigilada. Vuelve a elegir la carpeta.",
+  "errorNoFileTypesSelected": "No has seleccionado ningún tipo de archivo.",
+  "errorMissingApiKey": "Falta la API key. Introduce tu API key.",
+  "errorApiKeyDisabled": "La API key está desactivada.",
+  "errorApiKeyInvalid": "La API key no es válida. Compruébala.",
+  "errorTooManyRequests": "Demasiadas solicitudes. Espera un momento y vuelve a intentarlo.",
+  "errorServerTryLater": "Error del servidor de EventPics. Vuelve a intentarlo más tarde.",
+  "errorApiConnection": "No se pudo conectar con la API. Comprueba tu conexión a Internet.",
+  "errorLoadEventsCheckInput": "No se pudieron cargar los eventos. Comprueba los datos introducidos.",
+  "language": "Idioma",
+  "existingFilesTitle": "Ya hay archivos en la carpeta",
+  "existingFilesBody": "{count, plural, one{En esta carpeta hay 1 archivo que aún no se ha subido a este evento. ¿Quieres subirlo también?} other{En esta carpeta hay {count} archivos que aún no se han subido a este evento. ¿Quieres subirlos también?}}",
+  "@existingFilesBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "existingFilesUpload": "Subir también los existentes",
+  "existingFilesSkip": "Solo archivos nuevos",
+  "cancel": "Cancelar",
+  "errorFileTooLarge": "El archivo supera los 95 MB.",
+  "errorFileNotReady": "El archivo aún se está escribiendo.",
+  "autostartTitle": "Iniciar con el ordenador",
+  "autostartSubtitle": "Abre la app al iniciar sesión. Si la vigilancia estaba activa, continúa sola.",
+  "storageFullTitle": "El almacenamiento del evento está lleno",
+  "storageFullBody": "Los archivos esperan y se subirán en cuanto vuelva a haber espacio.",
+  "retryNow": "Reintentar ahora",
+  "freeStorage": "Almacenamiento libre: {size}",
+  "@freeStorage": {
+    "placeholders": {
+      "size": {}
+    }
+  },
+  "freeStorageLow": "Solo quedan {size} de almacenamiento",
+  "@freeStorageLow": {
+    "placeholders": {
+      "size": {}
+    }
+  }
+}
