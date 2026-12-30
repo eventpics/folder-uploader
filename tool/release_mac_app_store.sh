@@ -29,7 +29,20 @@ else
     CODE_SIGN_IDENTITY="Apple Development" DEVELOPMENT_TEAM="$TEAM_ID"
 fi
 
-codesign --verify --deep --strict "$ARCHIVE/Products/Applications/EventPics Folder Uploader.app"
+# Xcode signs the app again for the store, but not the resource bundles of the plugins. Apple rejects
+# their development signature (error 90284). They contain no code, so they need none at all.
+APP="$ARCHIVE/Products/Applications/EventPics Folder Uploader.app"
+IDENTITY=$(plutil -extract ApplicationProperties.SigningIdentity raw "$ARCHIVE/Info.plist")
+for bundle in "$APP"/Contents/Resources/*.bundle; do
+  if plutil -extract CFBundleExecutable raw "$bundle/Contents/Info.plist" >/dev/null 2>&1; then
+    echo "Contains code and has to be signed: $bundle" >&2
+    exit 1
+  fi
+  rm -rf "$bundle/Contents/_CodeSignature"
+done
+codesign --force --preserve-metadata=identifier,entitlements,flags --timestamp=none \
+  --sign "$IDENTITY" "$APP"
+codesign --verify --deep --strict "$APP"
 echo "OK: $ARCHIVE"
 [ "${ARCHIVE_ONLY:-0}" = 1 ] && exit 0
 
