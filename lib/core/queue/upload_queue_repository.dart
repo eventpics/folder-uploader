@@ -142,6 +142,11 @@ class UploadQueueRepository extends ChangeNotifier {
           (item.status == UploadStatus.queued || item.status == UploadStatus.failed),
     );
 
+    // A new file queues up behind the ones that already wait for storage.
+    final waiting = _itemsByKey.values
+        .where((item) => item.linkId == linkId && _waitsForStorage(item))
+        .firstOrNull;
+
     final now = DateTime.now();
     _itemsByKey[key] = UploadQueueItem(
       fingerprint: fingerprint,
@@ -155,7 +160,8 @@ class UploadQueueRepository extends ChangeNotifier {
       attempts: 0,
       createdAt: now,
       updatedAt: now,
-      nextRetryAt: null,
+      nextRetryAt: waiting?.nextRetryAt,
+      lastError: waiting?.lastError,
     );
     notifyListeners();
   }
@@ -190,6 +196,39 @@ class UploadQueueRepository extends ChangeNotifier {
     );
     notifyListeners();
   }
+
+  /// The storage of the event is full. All its files wait until [retryAt], also smaller ones that
+  /// might still fit: they are uploaded in the order in which they were found.
+  void markStorageFull(String key, {required String error, required DateTime retryAt}) {
+    final refused = _itemsByKey[key];
+    if (refused == null) {
+      return;
+    }
+    for (final item in _itemsByKey.values.toList()) {
+      if (item.key == key || (item.linkId == refused.linkId && item.status == UploadStatus.queued)) {
+        _itemsByKey[item.key] = item.copyWith(
+          status: UploadStatus.queued,
+          attempts: 0,
+          nextRetryAt: retryAt,
+          lastError: error,
+        );
+      }
+    }
+    notifyListeners();
+  }
+
+  /// The event has room again: its waiting files continue at once.
+  void releaseWaiting(String linkId) {
+    for (final item in _itemsByKey.values.toList()) {
+      if (item.linkId == linkId && _waitsForStorage(item)) {
+        _itemsByKey[item.key] = item.copyWith(clearNextRetryAt: true, clearLastError: true);
+      }
+    }
+    notifyListeners();
+  }
+
+  bool _waitsForStorage(UploadQueueItem item) =>
+      item.status == UploadStatus.queued && item.nextRetryAt != null;
 
   /// A [permanent] failure is not retried automatically.
   void markFailed(String key, String error, {bool permanent = false}) {
@@ -254,8 +293,9 @@ class UploadQueueRepository extends ChangeNotifier {
 
   UploadQueueItem? nextQueuedItem() {
     UploadQueueItem? result;
+    final now = DateTime.now();
     for (final item in _itemsByKey.values) {
-      if (item.status != UploadStatus.queued) {
+      if (item.status != UploadStatus.queued || (item.nextRetryAt?.isAfter(now) ?? false)) {
         continue;
       }
 
@@ -289,6 +329,8 @@ class UploadQueueRepository extends ChangeNotifier {
     return retryDue;
   }
 
+  bool get hasItemsWaitingForStorage => _itemsByKey.values.any(_waitsForStorage);
+
   bool get hasFailedItems {
     for (final item in _itemsByKey.values) {
       if (item.status == UploadStatus.failed) {
@@ -301,7 +343,7 @@ class UploadQueueRepository extends ChangeNotifier {
   void retryFailedNow() {
     var changed = false;
     for (final item in _itemsByKey.values.toList()) {
-      if (item.status != UploadStatus.failed) {
+      if (item.status != UploadStatus.failed && !_waitsForStorage(item)) {
         continue;
       }
 

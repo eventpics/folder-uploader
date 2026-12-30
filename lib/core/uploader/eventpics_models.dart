@@ -23,11 +23,15 @@ class EventpicsEvent {
     required this.title,
     required this.linkId,
     required this.albums,
+    this.freeBytes,
   });
 
   final String title;
   final String linkId;
   final List<EventpicsAlbum> albums;
+
+  /// Free storage of the event. Null when the server does not know it.
+  final int? freeBytes;
 
   factory EventpicsEvent.fromJson(Map<String, dynamic> json) {
     final albumsJson =
@@ -46,6 +50,7 @@ class EventpicsEvent {
           .map(EventpicsAlbum.fromJson)
           .where((album) => album.id.isNotEmpty)
           .toList(),
+      freeBytes: (json['freeBytes'] as num?)?.toInt(),
     );
   }
 }
@@ -65,13 +70,17 @@ String _readFirstString(Map<String, dynamic> json, List<String> keys) {
 }
 
 class UploadUrlResponse {
-  UploadUrlResponse({required this.uploadUrl});
+  UploadUrlResponse({required this.uploadUrl, this.freeBytes});
 
   final Uri uploadUrl;
+
+  /// Free storage of the event after this file. Null when the server does not know it.
+  final int? freeBytes;
 
   factory UploadUrlResponse.fromJson(Map<String, dynamic> json) {
     return UploadUrlResponse(
       uploadUrl: Uri.parse(json['uploadUrl'] as String),
+      freeBytes: (json['freeBytes'] as num?)?.toInt(),
     );
   }
 }

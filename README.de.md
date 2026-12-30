@@ -18,6 +18,7 @@ Download und Anleitung: <https://event.pics/de/folder-uploader.html>
 - Läuft nach dem Öffnen von selbst weiter und startet auf Wunsch mit dem Computer.
 - Hält den Computer wach, solange die Überwachung läuft.
 - Lädt jede Datei pro Event nur einmal hoch und versucht es nach einem Fehler erneut.
+- Zeigt den freien Speicher des Events an. Ist er voll, warten die Dateien, bis wieder Platz ist.
 - Übernimmt das Aufnahmedatum aus dem Foto (EXIF).
 
 Du brauchst ein EventPics-Konto und den API-Schlüssel dazu: in der App oder der

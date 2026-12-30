@@ -69,5 +69,20 @@
   "errorFileTooLarge": "Die Datei ist größer als 95 MB.",
   "errorFileNotReady": "Die Datei wird noch geschrieben.",
   "autostartTitle": "Mit dem Computer starten",
-  "autostartSubtitle": "Öffnet die App nach der Anmeldung. War die Überwachung aktiv, läuft sie von selbst weiter."
+  "autostartSubtitle": "Öffnet die App nach der Anmeldung. War die Überwachung aktiv, läuft sie von selbst weiter.",
+  "storageFullTitle": "Der Speicher des Events ist voll",
+  "storageFullBody": "Die Dateien warten und werden hochgeladen, sobald wieder Platz ist.",
+  "retryNow": "Jetzt erneut versuchen",
+  "freeStorage": "Freier Speicher: {size}",
+  "@freeStorage": {
+    "placeholders": {
+      "size": {}
+    }
+  },
+  "freeStorageLow": "Nur noch {size} Speicher frei",
+  "@freeStorageLow": {
+    "placeholders": {
+      "size": {}
+    }
+  }
 }

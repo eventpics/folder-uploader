@@ -1,5 +1,6 @@
 import 'package:eventpics_folder_uploader/app/app_controller.dart';
 import 'package:eventpics_folder_uploader/core/queue/upload_queue_repository.dart';
+import 'package:eventpics_folder_uploader/features/free_storage_text.dart';
 import 'package:eventpics_folder_uploader/features/status/start_watching.dart';
 import 'package:eventpics_folder_uploader/features/settings/setup_settings_page.dart';
 import 'package:file_picker/file_picker.dart';
@@ -68,6 +69,35 @@ class StatusScreen extends StatelessWidget {
               ),
               const SizedBox(height: 12),
             ],
+            if (controller.isWaitingForStorage) ...[
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.storageFullTitle,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.error,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(l10n.storageFullBody),
+                      const SizedBox(height: 12),
+                      _actionButton(
+                        FilledButton(
+                          onPressed: controller.retryFailedNow,
+                          child: Text(l10n.retryNow),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+            ],
             if (!controller.isSetupComplete)
               Card(
                 child: Padding(
@@ -127,6 +157,7 @@ class StatusScreen extends StatelessWidget {
                                       : l10n.watchingPaused,
                                   style: TextStyle(color: watchingColor),
                                 ),
+                                FreeStorageText(controller.freeBytes),
                               ],
                             ),
                           ),
@@ -270,6 +301,9 @@ class StatusScreen extends StatelessWidget {
     }
     if (value == 'err_file_not_ready') {
       return l10n.errorFileNotReady;
+    }
+    if (value == 'err_storage_full') {
+      return l10n.storageFullTitle;
     }
     if (value == 'err_connection') {
       return l10n.errorApiConnection;

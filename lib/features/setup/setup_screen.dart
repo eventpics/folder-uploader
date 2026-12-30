@@ -1,3 +1,4 @@
+import 'package:eventpics_folder_uploader/features/free_storage_text.dart';
 import 'package:eventpics_folder_uploader/app/app_controller.dart';
 import 'package:eventpics_folder_uploader/core/settings/app_settings.dart';
 import 'package:eventpics_folder_uploader/core/uploader/eventpics_api_client.dart';
@@ -102,6 +103,7 @@ class _SetupScreenState extends State<SetupScreen> {
 
     try {
       final events = await _apiClient.fetchEventsAndAlbums(apiKey: apiKey);
+      widget.controller.updateFreeBytes(events);
       setState(() {
         _events = events;
         final currentLinkId = _linkIdController.text.trim();
@@ -360,6 +362,8 @@ class _SetupScreenState extends State<SetupScreen> {
                   });
                 },
         ),
+        const SizedBox(height: 6),
+        FreeStorageText(selectedEvent?.freeBytes),
         const SizedBox(height: 12),
         _fieldLabel(l10n.targetAlbumOptional),
         const SizedBox(height: 6),

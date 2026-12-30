@@ -442,6 +442,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Opens the app after you log in. If it was watching before, it continues by itself.'**
   String get autostartSubtitle;
+
+  /// No description provided for @storageFullTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The storage of the event is full'**
+  String get storageFullTitle;
+
+  /// No description provided for @storageFullBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The files are waiting and will be uploaded as soon as there is room again.'**
+  String get storageFullBody;
+
+  /// No description provided for @retryNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again now'**
+  String get retryNow;
+
+  /// No description provided for @freeStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Free storage: {size}'**
+  String freeStorage(Object size);
+
+  /// No description provided for @freeStorageLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {size} of storage left'**
+  String freeStorageLow(Object size);
 }
 
 class _AppLocalizationsDelegate

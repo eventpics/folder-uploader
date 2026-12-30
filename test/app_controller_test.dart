@@ -27,6 +27,12 @@ class FakeApi extends EventpicsApiClient {
   final uploads = <String>[];
   int urlRequests = 0;
   int failingPuts = 0;
+  int? freeBytes;
+
+  @override
+  Future<List<EventpicsEvent>> fetchEventsAndAlbums({required String apiKey}) async => [
+    EventpicsEvent(title: 'A', linkId: 'A', albums: const [], freeBytes: freeBytes),
+  ];
 
   @override
   Future<UploadUrlResponse> getUploadUrl({
@@ -38,7 +44,22 @@ class FakeApi extends EventpicsApiClient {
     String? albumId,
   }) async {
     urlRequests++;
-    return UploadUrlResponse(uploadUrl: Uri.parse('https://upload.test/$linkId'));
+    final free = freeBytes;
+    if (free != null && fileSize > free) {
+      final request = RequestOptions(method: 'POST');
+      throw DioException(
+        requestOptions: request,
+        response: Response(
+          requestOptions: request,
+          statusCode: 403,
+          data: {'error': 'Storage of this event is full.', 'code': 'storage-full', 'freeBytes': free},
+        ),
+      );
+    }
+    return UploadUrlResponse(
+      uploadUrl: Uri.parse('https://upload.test/$linkId'),
+      freeBytes: free == null ? null : free - fileSize,
+    );
   }
 
   @override
@@ -92,7 +113,10 @@ void main() {
   void write(String name, [int size = 2000]) =>
       File(p.join(folder.path, name)).writeAsBytesSync(List.filled(size, 1));
 
-  Future<AppController> launch({FileReadinessChecker? ready}) async {
+  Future<AppController> launch({
+    FileReadinessChecker? ready,
+    Duration storageRetry = const Duration(minutes: 5),
+  }) async {
     final controller = AppController(
       settingsRepository: settings,
       apiClient: api,
@@ -102,6 +126,7 @@ void main() {
       system: system,
       pollInterval: const Duration(milliseconds: 40),
       resumeInterval: const Duration(milliseconds: 40),
+      storageFullRetryDelay: storageRetry,
     );
     controllers.add(controller);
     await controller.initialize();
@@ -224,6 +249,46 @@ void main() {
     write('1.jpg');
     await waitFor(() => api.uploads.length == 1);
     expect(second.lastError, isNull);
+  });
+
+  test('a full event keeps the files waiting, with one request for all of them', () async {
+    api.freeBytes = 1500;
+    final app = await launch();
+    write('1.jpg');
+    write('2.jpg');
+    write('3.jpg');
+    await start(app, ExistingFilesChoice.upload);
+    await waitFor(() => app.isWaitingForStorage && app.counters.queued == 3);
+    await settle();
+    expect(api.urlRequests, 1);
+    expect(app.freeBytes, 1500);
+    expect(app.hasFailedUploads, isFalse);
+
+    // A smaller file would still fit, but must not overtake the others.
+    write('small.jpg', 1200);
+    await waitFor(() => app.counters.queued == 4);
+    await settle();
+    expect(api.urlRequests, 1);
+    expect(api.uploads, isEmpty);
+
+    api.freeBytes = 100000;
+    await app.retryFailedNow();
+    await waitFor(() => api.uploads.length == 4);
+    expect(api.uploads.last, 'A/small.jpg');
+    expect(app.isWaitingForStorage, isFalse);
+  });
+
+  test('continues by itself once the event has room again', () async {
+    api.freeBytes = 0;
+    final app = await launch(storageRetry: const Duration(milliseconds: 200));
+    await start(app);
+    write('1.jpg');
+    write('2.jpg');
+    await waitFor(() => app.isWaitingForStorage);
+    await settle();
+    expect(api.uploads, isEmpty);
+    api.freeBytes = 100000;
+    await waitFor(() => api.uploads.length == 2);
   });
 
   test('skipped existing files stay skipped after a restart', () async {

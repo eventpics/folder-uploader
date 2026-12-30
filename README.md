@@ -17,6 +17,7 @@ Download and setup guide: <https://event.pics/en/folder-uploader.html>
 - Continues by itself after an app start and can start with the computer.
 - Keeps the computer awake while it is watching.
 - Uploads a file only once per event, and tries again after a failure.
+- Shows the free storage of the event. When it is full, files wait until there is room again.
 - Takes the date from the photo itself (EXIF).
 
 You need an EventPics account and its API key: in the app or the web app under

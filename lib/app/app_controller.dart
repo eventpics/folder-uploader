@@ -13,6 +13,7 @@ import 'package:eventpics_folder_uploader/core/scanner/polling_scanner.dart';
 import 'package:eventpics_folder_uploader/core/settings/app_settings.dart';
 import 'package:eventpics_folder_uploader/core/settings/settings_repository.dart';
 import 'package:eventpics_folder_uploader/core/uploader/eventpics_api_client.dart';
+import 'package:eventpics_folder_uploader/core/uploader/eventpics_models.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 
@@ -24,12 +25,16 @@ const _errNoFileTypesSelected = 'err_no_file_types_selected';
 const _errFileTooLarge = 'err_file_too_large';
 const _errFileNotReady = 'err_file_not_ready';
 const _errConnection = 'err_connection';
+const _errStorageFull = 'err_storage_full';
 
 /// Same limit as the server (getUploadUrl).
 const _maxFileSizeBytes = 95 * 1024 * 1024;
 
 /// Upload URLs stay valid for 30 minutes.
 const _uploadUrlReuseLimit = Duration(minutes: 20);
+
+/// How often a full event is asked again.
+const _storageFullRetryDelay = Duration(minutes: 5);
 
 enum ExistingFilesChoice { upload, skip }
 
@@ -50,6 +55,7 @@ class AppController extends ChangeNotifier {
     SystemIntegration system = const SystemIntegration(),
     this.pollInterval = const Duration(seconds: 2),
     this.resumeInterval = const Duration(seconds: 10),
+    this.storageFullRetryDelay = _storageFullRetryDelay,
   }) : _settingsRepository = settingsRepository ?? SettingsRepository(),
        _apiClient = apiClient ?? EventpicsApiClient(),
        _queueRepository = queueRepository ?? UploadQueueRepository(),
@@ -66,6 +72,7 @@ class AppController extends ChangeNotifier {
 
   /// How often [resumeWatching] looks for a folder that is not available yet.
   final Duration resumeInterval;
+  final Duration storageFullRetryDelay;
   final SettingsRepository _settingsRepository;
   final EventpicsApiClient _apiClient;
   final UploadQueueRepository _queueRepository;
@@ -78,6 +85,8 @@ class AppController extends ChangeNotifier {
 
   /// One history per event, because waiting items keep their event when another one is chosen.
   final Map<String, UploadHistory> _historyByLinkId = {};
+
+  final Map<String, int?> _freeBytesByLinkId = {};
 
   StreamSubscription<ScanCandidate>? _scannerSubscription;
   Timer? _retryTimer;
@@ -105,6 +114,10 @@ class AppController extends ChangeNotifier {
   UploadCounters get counters => _queueRepository.counters;
   List<UploadQueueItem> get recentItems => _queueRepository.recentItems();
   bool get hasFailedUploads => _queueRepository.hasFailedItems;
+  bool get isWaitingForStorage => _queueRepository.hasItemsWaitingForStorage;
+
+  /// Free storage of the current event as last reported by the server. Null when unknown.
+  int? get freeBytes => _freeBytesByLinkId[_settings.linkId];
 
   Future<void> initialize() async {
     _settings = await _settingsRepository.load();
@@ -278,6 +291,7 @@ class AppController extends ChangeNotifier {
     _isWatching = true;
     await _historyStore.writeWatching(true);
     await _system.setKeepAwake(true);
+    unawaited(_loadFreeBytes(apiKey));
     return true;
   }
 
@@ -386,6 +400,16 @@ class AppController extends ChangeNotifier {
       );
       _queueRepository.markDone(item.key);
     } catch (error) {
+      final freeBytes = _freeBytesIfStorageFull(error);
+      if (freeBytes != null) {
+        _freeBytesByLinkId[item.linkId] = freeBytes;
+        _queueRepository.markStorageFull(
+          item.key,
+          error: _errStorageFull,
+          retryAt: DateTime.now().add(storageFullRetryDelay),
+        );
+        return;
+      }
       // A rejected request will be rejected again, for example an unsupported file.
       final rejected =
           error is DioException &&
@@ -418,7 +442,37 @@ class AppController extends ChangeNotifier {
       takenAtMs: takenAtMs,
     );
     _queueRepository.setUploadUrl(item.key, response.uploadUrl);
+    _freeBytesByLinkId[item.linkId] = response.freeBytes;
+    _queueRepository.releaseWaiting(item.linkId);
     return response.uploadUrl;
+  }
+
+  void updateFreeBytes(List<EventpicsEvent> events) {
+    for (final event in events) {
+      _freeBytesByLinkId[event.linkId] = event.freeBytes;
+    }
+    notifyListeners();
+  }
+
+  /// Shows the free storage before the first upload. Only a display, so errors do not matter.
+  Future<void> _loadFreeBytes(String apiKey) async {
+    try {
+      final events = await _apiClient.fetchEventsAndAlbums(apiKey: apiKey);
+      if (!_disposed) {
+        updateFreeBytes(events);
+      }
+    } catch (_) {
+      // The uploads report connection and API key problems themselves.
+    }
+  }
+
+  /// Null for every other error. A full event also answers 403, like a wrong API key.
+  int? _freeBytesIfStorageFull(Object error) {
+    final data = error is DioException ? error.response?.data : null;
+    if (data is! Map || data['code'] != 'storage-full') {
+      return null;
+    }
+    return (data['freeBytes'] as num?)?.toInt() ?? 0;
   }
 
   String _describeError(Object error) {

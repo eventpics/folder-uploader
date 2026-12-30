@@ -201,4 +201,24 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get autostartSubtitle =>
       'Öffnet die App nach der Anmeldung. War die Überwachung aktiv, läuft sie von selbst weiter.';
+
+  @override
+  String get storageFullTitle => 'Der Speicher des Events ist voll';
+
+  @override
+  String get storageFullBody =>
+      'Die Dateien warten und werden hochgeladen, sobald wieder Platz ist.';
+
+  @override
+  String get retryNow => 'Jetzt erneut versuchen';
+
+  @override
+  String freeStorage(Object size) {
+    return 'Freier Speicher: $size';
+  }
+
+  @override
+  String freeStorageLow(Object size) {
+    return 'Nur noch $size Speicher frei';
+  }
 }

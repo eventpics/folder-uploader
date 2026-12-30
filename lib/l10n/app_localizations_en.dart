@@ -201,4 +201,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get autostartSubtitle =>
       'Opens the app after you log in. If it was watching before, it continues by itself.';
+
+  @override
+  String get storageFullTitle => 'The storage of the event is full';
+
+  @override
+  String get storageFullBody =>
+      'The files are waiting and will be uploaded as soon as there is room again.';
+
+  @override
+  String get retryNow => 'Try again now';
+
+  @override
+  String freeStorage(Object size) {
+    return 'Free storage: $size';
+  }
+
+  @override
+  String freeStorageLow(Object size) {
+    return 'Only $size of storage left';
+  }
 }
