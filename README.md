@@ -50,7 +50,7 @@ flutter run -d macos    # or: -d windows
 | `lib/core/queue`, `history` | Upload queue and the list of uploaded files |
 | `lib/core/uploader` | EventPics API, described in [openapi.yaml](openapi.yaml) |
 | `lib/features` | Setup, status and settings screens |
-| `lib/l10n` | Texts in English and German |
+| `lib/l10n` | Texts in six languages |
 
 GitHub builds the Windows version for every change. The macOS version is built
 with the scripts in `tool/`, which need an Apple developer account.

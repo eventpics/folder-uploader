@@ -4,7 +4,12 @@
 
 #include <appmodel.h>
 #include <flutter/standard_method_codec.h>
+#include <shellapi.h>
+#include <winrt/Windows.ApplicationModel.h>
+#include <winrt/Windows.Foundation.h>
 
+#include <future>
+#include <optional>
 #include <string>
 #include <variant>
 
@@ -14,7 +19,11 @@ constexpr wchar_t kRunKey[] =
     L"Software\\Microsoft\\Windows\\CurrentVersion\\Run";
 constexpr wchar_t kRunValue[] = L"EventPics Folder Uploader";
 
-// A Microsoft Store package cannot use the Run key: Windows redirects it.
+// The same name as startup_task in pubspec.yaml.
+constexpr wchar_t kStartupTaskId[] = L"EventPicsFolderUploader";
+
+// A Microsoft Store package cannot use the Run key: Windows redirects it. It has
+// a startup task instead.
 bool IsPackaged() {
   UINT32 length = 0;
   return ::GetCurrentPackageFullName(&length, nullptr) !=
@@ -50,6 +59,36 @@ void SetAutostart(bool enabled) {
   }
 }
 
+// Changes the startup task of the package if asked to and returns its state.
+// Empty when Windows gives no answer.
+std::optional<bool> PackagedAutostart(std::optional<bool> enable) {
+  using winrt::Windows::ApplicationModel::StartupTask;
+  using winrt::Windows::ApplicationModel::StartupTaskState;
+  // Waiting for WinRT is not allowed on the main thread.
+  return std::async(std::launch::async, [enable]() -> std::optional<bool> {
+           winrt::init_apartment();
+           try {
+             const auto task = StartupTask::GetAsync(kStartupTaskId).get();
+             if (enable == true) {
+               if (task.RequestEnableAsync().get() ==
+                   StartupTaskState::DisabledByUser) {
+                 // Only the user can undo this, on this page.
+                 ::ShellExecuteW(nullptr, L"open", L"ms-settings:startupapps",
+                                 nullptr, nullptr, SW_SHOWNORMAL);
+               }
+             } else if (enable == false) {
+               task.Disable();
+             }
+             const auto state = task.State();
+             return state == StartupTaskState::Enabled ||
+                    state == StartupTaskState::EnabledByPolicy;
+           } catch (const winrt::hresult_error&) {
+             return std::nullopt;
+           }
+         })
+      .get();
+}
+
 }  // namespace
 
 std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>>
@@ -71,7 +110,14 @@ RegisterSystemIntegration(flutter::BinaryMessenger* messenger) {
     } else if (call.method_name() == "isAutostartEnabled" ||
                call.method_name() == "setAutostart") {
       if (IsPackaged()) {
-        result->Success();
+        const auto state = PackagedAutostart(
+            call.method_name() == "setAutostart" ? std::optional<bool>(value)
+                                                 : std::nullopt);
+        if (state) {
+          result->Success(flutter::EncodableValue(*state));
+        } else {
+          result->Success();
+        }
         return;
       }
       if (call.method_name() == "setAutostart") {

@@ -60,6 +60,20 @@ jobs:
           Compress-Archive $folder $zip
           "zip=$zip" >> $env:GITHUB_OUTPUT
 
+      - name: Create the package for the Microsoft Store
+        run: dart run msix:create --store --build-windows false --output-path build\store --output-name EventPics-Folder-Uploader
+
+      # Microsoft signs it. Nobody can install it before that.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: microsoft-store
+          path: build\store\*.msix
+          if-no-files-found: error
+
+      - name: Check the autostart and the settings inside an installed package
+        shell: pwsh
+        run: tool\check_windows_package.ps1
+
       - uses: actions/upload-artifact@v7
         with:
           name: windows

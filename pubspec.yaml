@@ -102,22 +102,20 @@ flutter:
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
 
+# The package for the Microsoft Store, see store/microsoft_store.md. The version is taken from above.
 msix_config:
   display_name: EventPics Folder Uploader
+  # These three values have to match "Product identity" in Partner Center. Microsoft assigns them when
+  # the name of the app is reserved. Until then they are placeholders.
   publisher_display_name: EventPics
   identity_name: net.eventpics.folderuploader
-  msix_version: 1.1.0.0
+  publisher: CN=00000000-0000-0000-0000-000000000000
   logo_path: assets/app_icon.png
+  languages: en-us, de-de, es-es, fr-fr, it-it, pt-pt
   capabilities: internetClient
-  store: false
   architecture: x64
-  certificate_path: windows/certs/eventpics-folder-uploader.pfx
   install_certificate: false
-  # Intentionally NO certificate_password in YAML.
-  # Use env var with placeholder password:
-  # PowerShell:
-  #   $env:MSIX_CERT_PASSWORD="XXXXXXXX"
-  #   flutter pub run msix:create --certificate-password $env:MSIX_CERT_PASSWORD
-  # CMD:
-  #   set MSIX_CERT_PASSWORD=XXXXXXXX
-  #   flutter pub run msix:create --certificate-password %MSIX_CERT_PASSWORD%
+  startup_task:
+    # The same name as kStartupTaskId in windows/runner/system_integration.cpp.
+    task_id: EventPicsFolderUploader
+    enabled: false
