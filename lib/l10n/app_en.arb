@@ -1,0 +1,73 @@
+{
+  "@@locale": "en",
+  "appTitle": "EventPics Folder Uploader",
+  "tabSetup": "Setup",
+  "tabStatus": "Status",
+  "drawerSettings": "Settings",
+  "settingsTitle": "Settings",
+  "setupTitle": "Setup",
+  "watchFolderLabel": "Watch folder",
+  "chooseFolder": "Choose folder",
+  "includeSubfolders": "Include subfolders",
+  "photos": "Photos",
+  "videos": "Videos",
+  "apiKeyLabel": "API key",
+  "targetEvent": "Target event",
+  "targetAlbumOptional": "Target album (optional)",
+  "loadEvents": "Load events",
+  "watchingStatus": "Watching status",
+  "watchingPaused": "Paused",
+  "watchingActive": "Watching",
+  "startWatching": "Start",
+  "pauseWatching": "Pause",
+  "queueCounters": "Queue counters",
+  "queued": "Queued",
+  "uploading": "Uploading",
+  "done": "Done",
+  "failed": "Failed",
+  "lastItems": "Last uploads",
+  "noItems": "No uploads yet",
+  "errorPrefix": "Error",
+  "saveSettings": "Save settings",
+  "settingsSaved": "Settings saved",
+  "fetchEventsFailed": "Could not load events",
+  "setupIncompleteTitle": "Setup not completed",
+  "retryFailed": "Retry failed",
+  "statusAutoRetryAt": "auto retry at {time}",
+  "@statusAutoRetryAt": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "statusMaxRetriesReached": "max retries reached",
+  "errorMissingSetup": "Missing watch folder, API key, or target event.",
+  "errorWatchFolderMissing": "Watch folder does not exist.",
+  "errorWatchFolderNoAccess": "No access to watch folder. Please reselect the folder.",
+  "errorNoFileTypesSelected": "No file types selected.",
+  "errorMissingApiKey": "Missing API key. Please enter your API key.",
+  "errorApiKeyDisabled": "The API key is disabled.",
+  "errorApiKeyInvalid": "Invalid API key. Please check your key.",
+  "errorTooManyRequests": "Too many requests. Please wait and try again.",
+  "errorServerTryLater": "EventPics server error. Please try again later.",
+  "errorApiConnection": "Could not reach the API. Please check your internet connection.",
+  "errorLoadEventsCheckInput": "Could not load events. Please check your input.",
+  "language": "Language",
+  "english": "English",
+  "german": "German",
+  "existingFilesTitle": "Files already in the folder",
+  "existingFilesBody": "{count, plural, one{There is 1 file in this folder that has not been uploaded to this event yet. Upload it too?} other{There are {count} files in this folder that have not been uploaded to this event yet. Upload them too?}}",
+  "@existingFilesBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "existingFilesUpload": "Upload existing files too",
+  "existingFilesSkip": "Only new files",
+  "cancel": "Cancel",
+  "errorFileTooLarge": "The file is larger than 95 MB.",
+  "errorFileNotReady": "The file is still being written.",
+  "autostartTitle": "Start with the computer",
+  "autostartSubtitle": "Opens the app after you log in. If it was watching before, it continues by itself."
+}

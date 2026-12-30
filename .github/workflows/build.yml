@@ -1,0 +1,84 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: 3.50.3
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: flutter test
+      - run: flutter test integration_test -d windows
+      - run: flutter build windows --release
+
+      - name: Add the Visual C++ runtime, which not every PC has
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          $crt = Get-ChildItem "$vs\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT" -Directory | Sort-Object FullName | Select-Object -Last 1
+          if (-not $crt) { throw 'Visual C++ runtime not found' }
+          foreach ($dll in 'msvcp140.dll', 'vcruntime140.dll', 'vcruntime140_1.dll') {
+            Copy-Item "$($crt.FullName)\$dll" build\windows\x64\runner\Release
+          }
+
+      - name: Start the app once
+        shell: pwsh
+        run: |
+          $app = Start-Process build\windows\x64\runner\Release\eventpics_folder_uploader.exe -PassThru
+          Start-Sleep -Seconds 10
+          $app.Refresh()
+          if ($app.HasExited) { throw "The app closed right after the start (exit code $($app.ExitCode))" }
+          Write-Output "Running, window title: $($app.MainWindowTitle)"
+          Stop-Process -Id $app.Id
+
+      - name: Pack the ZIP
+        id: pack
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path pubspec.yaml -Pattern '^version: ([0-9.]+)').Matches[0].Groups[1].Value
+          $folder = "EventPics Folder Uploader"
+          Copy-Item build\windows\x64\runner\Release $folder -Recurse
+          $zip = "EventPics-Folder-Uploader-Windows-v$version.zip"
+          Compress-Archive $folder $zip
+          "zip=$zip" >> $env:GITHUB_OUTPUT
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: ${{ steps.pack.outputs.zip }}
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: windows
+      - name: Create a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # A tag like v1.2.0-beta.1 is marked as a test version.
+          PRERELEASE: ${{ contains(github.ref_name, '-') }}
+        run: gh release create "$GITHUB_REF_NAME" *.zip --repo "$GITHUB_REPOSITORY" --draft --generate-notes --prerelease="$PRERELEASE"

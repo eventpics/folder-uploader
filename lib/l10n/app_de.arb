@@ -1,0 +1,73 @@
+{
+  "@@locale": "de",
+  "appTitle": "EventPics Folder Uploader",
+  "tabSetup": "Setup",
+  "tabStatus": "Status",
+  "drawerSettings": "Einstellungen",
+  "settingsTitle": "Einstellungen",
+  "setupTitle": "Einrichtung",
+  "watchFolderLabel": "Überwachter Ordner",
+  "chooseFolder": "Ordner wählen",
+  "includeSubfolders": "Unterordner einbeziehen",
+  "photos": "Fotos",
+  "videos": "Videos",
+  "apiKeyLabel": "API-Schlüssel",
+  "targetEvent": "Ziel-Event",
+  "targetAlbumOptional": "Ziel-Album (optional)",
+  "loadEvents": "Events laden",
+  "watchingStatus": "Überwachungsstatus",
+  "watchingPaused": "Pausiert",
+  "watchingActive": "Überwacht",
+  "startWatching": "Starten",
+  "pauseWatching": "Pausieren",
+  "queueCounters": "Warteschlangen-Zähler",
+  "queued": "Eingereiht",
+  "uploading": "Lädt hoch",
+  "done": "Erledigt",
+  "failed": "Fehlgeschlagen",
+  "lastItems": "Letzte Uploads",
+  "noItems": "Noch keine Uploads",
+  "errorPrefix": "Fehler",
+  "saveSettings": "Einstellungen speichern",
+  "settingsSaved": "Einstellungen gespeichert",
+  "fetchEventsFailed": "Events konnten nicht geladen werden",
+  "setupIncompleteTitle": "Einrichtung nicht abgeschlossen",
+  "retryFailed": "Fehlgeschlagene erneut versuchen",
+  "statusAutoRetryAt": "Auto-Retry um {time}",
+  "@statusAutoRetryAt": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "statusMaxRetriesReached": "Maximale Retry-Versuche erreicht",
+  "errorMissingSetup": "Überwachter Ordner, API-Schlüssel oder Ziel-Event fehlt.",
+  "errorWatchFolderMissing": "Überwachter Ordner existiert nicht.",
+  "errorWatchFolderNoAccess": "Kein Zugriff auf den überwachten Ordner. Bitte Ordner erneut auswählen.",
+  "errorNoFileTypesSelected": "Keine Dateitypen ausgewählt.",
+  "errorMissingApiKey": "API-Schlüssel fehlt. Bitte API-Schlüssel eintragen.",
+  "errorApiKeyDisabled": "Der API-Schlüssel ist deaktiviert.",
+  "errorApiKeyInvalid": "Ungültiger API-Schlüssel. Bitte prüfen.",
+  "errorTooManyRequests": "Zu viele Anfragen. Bitte kurz warten und erneut versuchen.",
+  "errorServerTryLater": "Serverfehler bei EventPics. Bitte später erneut versuchen.",
+  "errorApiConnection": "Keine Verbindung zur API. Bitte Internetverbindung prüfen.",
+  "errorLoadEventsCheckInput": "Events konnten nicht geladen werden. Bitte Eingaben prüfen.",
+  "language": "Sprache",
+  "english": "Englisch",
+  "german": "Deutsch",
+  "existingFilesTitle": "Im Ordner liegen schon Dateien",
+  "existingFilesBody": "{count, plural, one{In diesem Ordner liegt 1 Datei, die noch nicht in dieses Event hochgeladen wurde. Soll sie auch hochgeladen werden?} other{In diesem Ordner liegen {count} Dateien, die noch nicht in dieses Event hochgeladen wurden. Sollen sie auch hochgeladen werden?}}",
+  "@existingFilesBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "existingFilesUpload": "Vorhandene auch hochladen",
+  "existingFilesSkip": "Nur neue Dateien",
+  "cancel": "Abbrechen",
+  "errorFileTooLarge": "Die Datei ist größer als 95 MB.",
+  "errorFileNotReady": "Die Datei wird noch geschrieben.",
+  "autostartTitle": "Mit dem Computer starten",
+  "autostartSubtitle": "Öffnet die App nach der Anmeldung. War die Überwachung aktiv, läuft sie von selbst weiter."
+}
