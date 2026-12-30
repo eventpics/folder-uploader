@@ -14,7 +14,8 @@
 | Additional license terms | none, the standard Microsoft terms apply |
 | Store logo 1:1 (300 x 300) | `store/microsoft_store_logo_300.png` |
 
-Every language needs a description and at least one screenshot (PNG, 1366 x 768 or larger).
+Every language needs a description and at least one screenshot (PNG, 1366 x 768 or larger). The
+workflow "Store screenshots" on GitHub creates three for each language.
 
 ## First release
 

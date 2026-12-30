@@ -43,3 +43,6 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Created by tool/store_screenshots_test.dart
+/store/screenshots/
