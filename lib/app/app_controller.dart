@@ -128,6 +128,10 @@ class AppController extends ChangeNotifier {
     }
     _initialized = true;
     notifyListeners();
+    if (isSetupComplete && _settings.eventTitle == null) {
+      // Set up with a version that did not remember the titles.
+      unawaited(_loadEvents(_settings.apiKey!));
+    }
   }
 
   /// Continues after an app start if the watching was not paused by the user.
@@ -292,7 +296,7 @@ class AppController extends ChangeNotifier {
     _isWatching = true;
     await _historyStore.writeWatching(true);
     await _system.setKeepAwake(true);
-    unawaited(_loadFreeBytes(apiKey));
+    unawaited(_loadEvents(apiKey));
     return true;
   }
 
@@ -448,19 +452,28 @@ class AppController extends ChangeNotifier {
     return response.uploadUrl;
   }
 
-  void updateFreeBytes(List<EventpicsEvent> events) {
+  /// Takes over the free storage of all events and the titles of the chosen one.
+  void updateEvents(List<EventpicsEvent> events) {
     for (final event in events) {
       _freeBytesByLinkId[event.linkId] = event.freeBytes;
+      if (event.linkId == _settings.linkId) {
+        final albumTitle = event.albumTitle(_settings.albumId);
+        if (event.title != _settings.eventTitle ||
+            (albumTitle != null && albumTitle != _settings.albumTitle)) {
+          _settings = _settings.copyWith(eventTitle: event.title, albumTitle: albumTitle);
+          unawaited(_settingsRepository.save(_settings));
+        }
+      }
     }
     notifyListeners();
   }
 
-  /// Shows the free storage before the first upload. Only a display, so errors do not matter.
-  Future<void> _loadFreeBytes(String apiKey) async {
+  /// Shows the free storage and the titles before the first upload. Only a display, so errors do not matter.
+  Future<void> _loadEvents(String apiKey) async {
     try {
       final events = await _apiClient.fetchEventsAndAlbums(apiKey: apiKey);
       if (!_disposed) {
-        updateFreeBytes(events);
+        updateEvents(events);
       }
     } catch (_) {
       // The uploads report connection and API key problems themselves.

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:eventpics_folder_uploader/features/free_storage_text.dart';
 import 'package:eventpics_folder_uploader/app/app_controller.dart';
 import 'package:eventpics_folder_uploader/core/settings/app_settings.dart';
@@ -7,6 +9,8 @@ import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:eventpics_folder_uploader/l10n/app_localizations.dart';
+
+const _contentWidth = 500.0;
 
 class SetupScreen extends StatefulWidget {
   const SetupScreen({
@@ -100,7 +104,7 @@ class _SetupScreenState extends State<SetupScreen> {
 
     try {
       final events = await widget.controller.apiClient.fetchEventsAndAlbums(apiKey: apiKey);
-      widget.controller.updateFreeBytes(events);
+      widget.controller.updateEvents(events);
       setState(() {
         _events = events;
         final currentLinkId = _linkIdController.text.trim();
@@ -193,14 +197,22 @@ class _SetupScreenState extends State<SetupScreen> {
         ? enteredApiKey
         : widget.controller.settings.apiKey;
 
+    final linkId = _linkIdController.text.trim();
+    final event = _selectedEvent();
+    final previous = widget.controller.settings;
     final settings = AppSettings(
       watchFolder: _watchFolder,
       includeSubfolders: _includeSubfolders,
       includePhotos: _includePhotos,
       includeVideos: _includeVideos,
       apiKey: effectiveApiKey,
-      linkId: _linkIdController.text.trim(),
+      linkId: linkId,
+      // Without a connection the events are not loaded, but then nothing else can be chosen either.
+      eventTitle: event?.title ?? (linkId == previous.linkId ? previous.eventTitle : null),
       albumId: _selectedAlbumId,
+      albumTitle:
+          event?.albumTitle(_selectedAlbumId) ??
+          (_selectedAlbumId == previous.albumId ? previous.albumTitle : null),
       languageCode: _selectedLanguageCode,
     );
 
@@ -247,165 +259,181 @@ class _SetupScreenState extends State<SetupScreen> {
         ? _selectedAlbumId
         : null;
 
-    return Stack(
+    return Column(
       children: [
-        ListView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
-          children: [
-        Text(l10n.setupTitle, style: Theme.of(context).textTheme.titleLarge),
-        const SizedBox(height: 16),
-        _fieldLabel(l10n.watchFolderLabel),
-        const SizedBox(height: 6),
-        Container(
-          decoration: BoxDecoration(
-            border: Border.all(color: Theme.of(context).colorScheme.outline),
-            borderRadius: BorderRadius.circular(18),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          child: Row(
-            children: [
-              Expanded(child: Text(_watchFolder ?? '-')),
-              const SizedBox(width: 8),
-              _actionButton(
-                FilledButton(
-                  onPressed: _chooseFolder,
-                  child: Text(l10n.chooseFolder),
-                ),
+        Expanded(
+          // The list takes the whole width, so that its scrollbar is at the edge of the window.
+          child: LayoutBuilder(
+            builder: (context, constraints) => ListView(
+              padding: EdgeInsets.symmetric(
+                horizontal: max(16, (constraints.maxWidth - _contentWidth) / 2 + 16),
+                vertical: 16,
               ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(l10n.includeSubfolders),
-          value: _includeSubfolders,
-          onChanged: (value) {
-            setState(() {
-              _includeSubfolders = value;
-            });
-          },
-        ),
-        CheckboxListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(l10n.photos),
-          value: _includePhotos,
-          onChanged: (value) {
-            setState(() {
-              _includePhotos = value ?? true;
-            });
-          },
-        ),
-        CheckboxListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(l10n.videos),
-          value: _includeVideos,
-          onChanged: (value) {
-            setState(() {
-              _includeVideos = value ?? true;
-            });
-          },
-        ),
-        const SizedBox(height: 8),
-        _fieldLabel(l10n.apiKeyLabel),
-        const SizedBox(height: 6),
-        TextField(
-          controller: _apiKeyController,
-          obscureText: true,
-          keyboardType: TextInputType.visiblePassword,
-          enableSuggestions: false,
-          autocorrect: false,
-          decoration: const InputDecoration(),
-        ),
-        const SizedBox(height: 12),
-        _actionButton(
-          FilledButton.icon(
-            onPressed: _isLoadingEvents ? null : _fetchEvents,
-            icon: _isLoadingEvents
-                ? const SizedBox(
-                    width: 14,
-                    height: 14,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.refresh),
-            label: Text(l10n.loadEvents),
-          ),
-        ),
-        const SizedBox(height: 12),
-        _fieldLabel(l10n.targetEvent),
-        const SizedBox(height: 6),
-        DropdownButtonFormField<String>(
-          value: selectedLinkId,
-          decoration: InputDecoration(
-            hintText: _events.isEmpty ? l10n.loadEvents : null,
-          ),
-          items: _events
-              .map(
-                (event) => DropdownMenuItem<String>(
-                  value: event.linkId,
-                  child: Text(event.title),
+              children: [
+                Text(l10n.setupTitle, style: Theme.of(context).textTheme.titleLarge),
+                const SizedBox(height: 16),
+                _fieldLabel(l10n.watchFolderLabel),
+                const SizedBox(height: 6),
+                Container(
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Theme.of(context).colorScheme.outline),
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  child: Row(
+                    children: [
+                      Expanded(child: Text(_watchFolder ?? '-')),
+                      const SizedBox(width: 8),
+                      _actionButton(
+                        FilledButton(
+                          onPressed: _chooseFolder,
+                          child: Text(l10n.chooseFolder),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              )
-              .toList(),
-          onChanged: _events.isEmpty
-              ? null
-              : (value) {
-                  if (value == null) {
-                    return;
-                  }
-                  setState(() {
-                    _linkIdController.text = value;
-                    _selectedAlbumId = null;
-                  });
-                },
-        ),
-        const SizedBox(height: 6),
-        FreeStorageText(selectedEvent?.freeBytes),
-        const SizedBox(height: 12),
-        _fieldLabel(l10n.targetAlbumOptional),
-        const SizedBox(height: 6),
-        DropdownButtonFormField<String?>(
-          value: selectedAlbumId,
-          decoration: InputDecoration(
-            hintText: selectedEvent == null ? l10n.targetEvent : null,
-          ),
-          items: [
-            const DropdownMenuItem<String?>(value: null, child: Text('-')),
-            ...availableAlbums.map(
-              (album) => DropdownMenuItem<String?>(
-                value: album.id,
-                child: Text(album.title),
-              ),
+                const SizedBox(height: 12),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.includeSubfolders),
+                  value: _includeSubfolders,
+                  onChanged: (value) {
+                    setState(() {
+                      _includeSubfolders = value;
+                    });
+                  },
+                ),
+                CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.photos),
+                  value: _includePhotos,
+                  onChanged: (value) {
+                    setState(() {
+                      _includePhotos = value ?? true;
+                    });
+                  },
+                ),
+                CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.videos),
+                  value: _includeVideos,
+                  onChanged: (value) {
+                    setState(() {
+                      _includeVideos = value ?? true;
+                    });
+                  },
+                ),
+                const SizedBox(height: 8),
+                _fieldLabel(l10n.apiKeyLabel),
+                const SizedBox(height: 6),
+                TextField(
+                  controller: _apiKeyController,
+                  obscureText: true,
+                  keyboardType: TextInputType.visiblePassword,
+                  enableSuggestions: false,
+                  autocorrect: false,
+                  decoration: const InputDecoration(),
+                ),
+                ValueListenableBuilder(
+                  valueListenable: _apiKeyController,
+                  builder: (context, value, _) {
+                    final key = value.text.trim();
+                    // The end of a short text would give away too much of it.
+                    if (key.length < 12) {
+                      return const SizedBox.shrink();
+                    }
+                    return Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Text(l10n.apiKeyEndsWith(key.substring(key.length - 4))),
+                    );
+                  },
+                ),
+                const SizedBox(height: 12),
+                _actionButton(
+                  FilledButton.icon(
+                    onPressed: _isLoadingEvents ? null : _fetchEvents,
+                    icon: _isLoadingEvents
+                        ? const SizedBox(
+                            width: 14,
+                            height: 14,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.refresh),
+                    label: Text(l10n.loadEvents),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                _fieldLabel(l10n.targetEvent),
+                const SizedBox(height: 6),
+                DropdownButtonFormField<String>(
+                  value: selectedLinkId,
+                  decoration: InputDecoration(
+                    hintText: _events.isEmpty ? l10n.loadEvents : null,
+                  ),
+                  items: _events
+                      .map(
+                        (event) => DropdownMenuItem<String>(
+                          value: event.linkId,
+                          child: Text(event.title),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: _events.isEmpty
+                      ? null
+                      : (value) {
+                          if (value == null) {
+                            return;
+                          }
+                          setState(() {
+                            _linkIdController.text = value;
+                            _selectedAlbumId = null;
+                          });
+                        },
+                ),
+                const SizedBox(height: 6),
+                FreeStorageText(selectedEvent?.freeBytes),
+                const SizedBox(height: 12),
+                _fieldLabel(l10n.targetAlbumOptional),
+                const SizedBox(height: 6),
+                DropdownButtonFormField<String?>(
+                  value: selectedAlbumId,
+                  decoration: InputDecoration(
+                    hintText: selectedEvent == null ? l10n.targetEvent : null,
+                  ),
+                  items: [
+                    const DropdownMenuItem<String?>(value: null, child: Text('-')),
+                    ...availableAlbums.map(
+                      (album) => DropdownMenuItem<String?>(
+                        value: album.id,
+                        child: Text(album.title),
+                      ),
+                    ),
+                  ],
+                  onChanged: (value) {
+                    setState(() {
+                      _selectedAlbumId = value;
+                    });
+                  },
+                ),
+                const SizedBox(height: 8),
+                if (_lastError != null) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    '${l10n.errorPrefix}: $_lastError',
+                    style: TextStyle(color: Theme.of(context).colorScheme.error),
+                  ),
+                ],
+              ],
             ),
-          ],
-          onChanged: (value) {
-            setState(() {
-              _selectedAlbumId = value;
-            });
-          },
-        ),
-        const SizedBox(height: 8),
-        if (_lastError != null) ...[
-          const SizedBox(height: 12),
-          Text(
-            '${l10n.errorPrefix}: $_lastError',
-            style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
-        ],
-          ],
         ),
-        Positioned(
-          left: 0,
-          right: 0,
-          bottom: 0,
-          child: Container(
-            color: Theme.of(context).scaffoldBackgroundColor,
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-            child: _actionButton(
-              FilledButton(
-                onPressed: _saveSettings,
-                child: Text(l10n.saveSettings),
-              ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+          child: _actionButton(
+            FilledButton(
+              onPressed: _saveSettings,
+              child: Text(l10n.saveSettings),
             ),
           ),
         ),

@@ -25,4 +25,13 @@ void main() {
     expect(await readableCopy(), isNull);
     expect((await repository.load()).apiKey, 'new');
   });
+
+  test('the titles of the event and the album are kept', () async {
+    SharedPreferences.setMockInitialValues({});
+    FlutterSecureStorage.setMockInitialValues({});
+    final repository = SettingsRepository();
+    await repository.save(const AppSettings(eventTitle: 'Wedding', albumTitle: 'Photo booth'));
+    final loaded = await repository.load();
+    expect((loaded.eventTitle, loaded.albumTitle), ('Wedding', 'Photo booth'));
+  });
 }

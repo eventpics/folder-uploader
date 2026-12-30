@@ -215,4 +215,27 @@ class AppLocalizationsFr extends AppLocalizations {
   String freeStorageLow(Object size) {
     return 'Plus que $size de stockage libre';
   }
+
+  @override
+  String apiKeyEndsWith(Object end) {
+    return 'Se termine par $end';
+  }
+
+  @override
+  String get summaryEvent => 'Événement';
+
+  @override
+  String get summaryAlbum => 'Album';
+
+  @override
+  String get summaryFolder => 'Dossier';
+
+  @override
+  String get summaryFiles => 'Fichiers';
+
+  @override
+  String get withSubfolders => 'avec sous-dossiers';
+
+  @override
+  String get withoutSubfolders => 'sans sous-dossiers';
 }

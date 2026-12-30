@@ -33,6 +33,15 @@ class EventpicsEvent {
   /// Free storage of the event. Null when the server does not know it.
   final int? freeBytes;
 
+  String? albumTitle(String? albumId) {
+    for (final album in albums) {
+      if (album.id == albumId) {
+        return album.title;
+      }
+    }
+    return null;
+  }
+
   factory EventpicsEvent.fromJson(Map<String, dynamic> json) {
     final albumsJson =
         (json['albums'] as List<dynamic>?) ??

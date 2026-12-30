@@ -16,7 +16,13 @@ import 'package:flutter_test/flutter_test.dart';
 
 class ReadyController extends AppController {
   @override
-  AppSettings get settings => AppSettings(watchFolder: '/photos', apiKey: '', linkId: 'A');
+  AppSettings get settings => AppSettings(
+    watchFolder: '/Users/somebody/Pictures/A rather long folder name for the photo booth of the wedding',
+    linkId: 'A',
+    eventTitle: 'A wedding with a rather long title that does not fit into one line of a small window',
+    albumId: 'B',
+    albumTitle: 'Photo booth',
+  );
   @override
   bool get isSetupComplete => true;
   @override

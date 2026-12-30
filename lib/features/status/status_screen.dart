@@ -1,6 +1,7 @@
 import 'package:eventpics_folder_uploader/app/app_controller.dart';
 import 'package:eventpics_folder_uploader/core/queue/upload_queue_repository.dart';
 import 'package:eventpics_folder_uploader/features/free_storage_text.dart';
+import 'package:eventpics_folder_uploader/features/status/setup_summary.dart';
 import 'package:eventpics_folder_uploader/features/status/start_watching.dart';
 import 'package:eventpics_folder_uploader/features/settings/setup_settings_page.dart';
 import 'package:file_picker/file_picker.dart';
@@ -162,6 +163,10 @@ class StatusScreen extends StatelessWidget {
                             ),
                           ),
                         ],
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(36, 8, 0, 0),
+                        child: SetupSummary(controller.settings),
                       ),
                       const SizedBox(height: 12),
                       _actionButton(

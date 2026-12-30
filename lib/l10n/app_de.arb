@@ -82,5 +82,17 @@
     "placeholders": {
       "size": {}
     }
-  }
+  },
+  "apiKeyEndsWith": "Endet auf {end}",
+  "@apiKeyEndsWith": {
+    "placeholders": {
+      "end": {}
+    }
+  },
+  "summaryEvent": "Event",
+  "summaryAlbum": "Album",
+  "summaryFolder": "Ordner",
+  "summaryFiles": "Dateien",
+  "withSubfolders": "mit Unterordnern",
+  "withoutSubfolders": "ohne Unterordner"
 }

@@ -82,5 +82,17 @@
     "placeholders": {
       "size": {}
     }
-  }
+  },
+  "apiKeyEndsWith": "Termina em {end}",
+  "@apiKeyEndsWith": {
+    "placeholders": {
+      "end": {}
+    }
+  },
+  "summaryEvent": "Evento",
+  "summaryAlbum": "Álbum",
+  "summaryFolder": "Pasta",
+  "summaryFiles": "Ficheiros",
+  "withSubfolders": "com subpastas",
+  "withoutSubfolders": "sem subpastas"
 }

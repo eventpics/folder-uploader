@@ -64,9 +64,11 @@ class _ExampleController extends AppController {
   @override
   AppSettings get settings => AppSettings(
     watchFolder: '/Users/emma/Pictures/${_texts[language]!.$4}',
-    apiKey: 'example-key-example-key',
+    apiKey: 'example-key-example-7f3a',
     linkId: 'A',
+    eventTitle: _texts[language]!.$1,
     albumId: 'box',
+    albumTitle: _texts[language]!.$3,
     languageCode: language,
   );
   @override

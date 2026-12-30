@@ -20,15 +20,9 @@ class SetupSettingsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.setupTitle)),
       body: SafeArea(
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 500),
-            child: SetupScreen(
-              controller: controller,
-              onLocaleChanged: onLocaleChanged,
-            ),
-          ),
+        child: SetupScreen(
+          controller: controller,
+          onLocaleChanged: onLocaleChanged,
         ),
       ),
     );

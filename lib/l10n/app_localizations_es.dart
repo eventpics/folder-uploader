@@ -215,4 +215,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String freeStorageLow(Object size) {
     return 'Solo quedan $size de almacenamiento';
   }
+
+  @override
+  String apiKeyEndsWith(Object end) {
+    return 'Termina en $end';
+  }
+
+  @override
+  String get summaryEvent => 'Evento';
+
+  @override
+  String get summaryAlbum => 'Álbum';
+
+  @override
+  String get summaryFolder => 'Carpeta';
+
+  @override
+  String get summaryFiles => 'Archivos';
+
+  @override
+  String get withSubfolders => 'con subcarpetas';
+
+  @override
+  String get withoutSubfolders => 'sin subcarpetas';
 }

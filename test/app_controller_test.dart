@@ -31,7 +31,7 @@ class FakeApi extends EventpicsApiClient {
 
   @override
   Future<List<EventpicsEvent>> fetchEventsAndAlbums({required String apiKey}) async => [
-    EventpicsEvent(title: 'A', linkId: 'A', albums: const [], freeBytes: freeBytes),
+    EventpicsEvent(title: 'Wedding', linkId: 'A', albums: const [], freeBytes: freeBytes),
   ];
 
   @override
@@ -153,6 +153,13 @@ void main() {
     }
     expect(done(), isTrue, reason: 'uploads: ${api.uploads}');
   }
+
+  test('a setup of an older version gets the title of its event', () async {
+    final controller = await launch();
+    await waitFor(() => controller.settings.eventTitle == 'Wedding');
+    expect(settings.settings.eventTitle, 'Wedding');
+    expect(settings.settings.apiKey, 'key');
+  });
 
   // Long enough for several scans, to show that nothing further happens.
   Future<void> settle() => Future<void>.delayed(const Duration(milliseconds: 300));

@@ -6,7 +6,9 @@ class AppSettings {
     this.includeVideos = true,
     this.apiKey,
     this.linkId,
+    this.eventTitle,
     this.albumId,
+    this.albumTitle,
     this.languageCode,
   });
 
@@ -16,7 +18,11 @@ class AppSettings {
   final bool includeVideos;
   final String? apiKey;
   final String? linkId;
+
+  /// The titles are only for display and may be out of date. The IDs decide where files go.
+  final String? eventTitle;
   final String? albumId;
+  final String? albumTitle;
   final String? languageCode;
 
   AppSettings copyWith({
@@ -26,7 +32,9 @@ class AppSettings {
     bool? includeVideos,
     String? apiKey,
     String? linkId,
+    String? eventTitle,
     String? albumId,
+    String? albumTitle,
     String? languageCode,
   }) {
     return AppSettings(
@@ -36,7 +44,9 @@ class AppSettings {
       includeVideos: includeVideos ?? this.includeVideos,
       apiKey: apiKey ?? this.apiKey,
       linkId: linkId ?? this.linkId,
+      eventTitle: eventTitle ?? this.eventTitle,
       albumId: albumId ?? this.albumId,
+      albumTitle: albumTitle ?? this.albumTitle,
       languageCode: languageCode ?? this.languageCode,
     );
   }

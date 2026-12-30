@@ -468,6 +468,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only {size} of storage left'**
   String freeStorageLow(Object size);
+
+  /// No description provided for @apiKeyEndsWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends in {end}'**
+  String apiKeyEndsWith(Object end);
+
+  /// No description provided for @summaryEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get summaryEvent;
+
+  /// No description provided for @summaryAlbum.
+  ///
+  /// In en, this message translates to:
+  /// **'Album'**
+  String get summaryAlbum;
+
+  /// No description provided for @summaryFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder'**
+  String get summaryFolder;
+
+  /// No description provided for @summaryFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Files'**
+  String get summaryFiles;
+
+  /// No description provided for @withSubfolders.
+  ///
+  /// In en, this message translates to:
+  /// **'with subfolders'**
+  String get withSubfolders;
+
+  /// No description provided for @withoutSubfolders.
+  ///
+  /// In en, this message translates to:
+  /// **'without subfolders'**
+  String get withoutSubfolders;
 }
 
 class _AppLocalizationsDelegate

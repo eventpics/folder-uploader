@@ -16,7 +16,9 @@ class SettingsRepository {
   static const _includePhotosKey = 'include_photos';
   static const _includeVideosKey = 'include_videos';
   static const _linkIdKey = 'link_id';
+  static const _eventTitleKey = 'event_title';
   static const _albumIdKey = 'album_id';
+  static const _albumTitleKey = 'album_title';
   static const _languageCodeKey = 'language_code';
   static const _apiKeyBackupKey = 'api_key_backup';
 
@@ -30,7 +32,9 @@ class SettingsRepository {
     await prefs.setBool(_includePhotosKey, settings.includePhotos);
     await prefs.setBool(_includeVideosKey, settings.includeVideos);
     await prefs.setString(_linkIdKey, settings.linkId ?? '');
+    await prefs.setString(_eventTitleKey, settings.eventTitle ?? '');
     await prefs.setString(_albumIdKey, settings.albumId ?? '');
+    await prefs.setString(_albumTitleKey, settings.albumTitle ?? '');
     await prefs.setString(_languageCodeKey, settings.languageCode ?? '');
     final apiKey = settings.apiKey ?? '';
     var storedSecurely = false;
@@ -69,7 +73,9 @@ class SettingsRepository {
       includeVideos: prefs.getBool(_includeVideosKey) ?? true,
       apiKey: apiKey,
       linkId: _stringOrNull(prefs.getString(_linkIdKey)),
+      eventTitle: _stringOrNull(prefs.getString(_eventTitleKey)),
       albumId: _stringOrNull(prefs.getString(_albumIdKey)),
+      albumTitle: _stringOrNull(prefs.getString(_albumTitleKey)),
       languageCode: _stringOrNull(prefs.getString(_languageCodeKey)),
     );
   }
