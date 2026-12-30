@@ -110,6 +110,7 @@ class AppController extends ChangeNotifier {
     return hasFolder && hasApiKey && hasLinkId;
   }
   String? get lastError => _lastError;
+  EventpicsApiClient get apiClient => _apiClient;
   AppSettings get settings => _settings;
   UploadCounters get counters => _queueRepository.counters;
   List<UploadQueueItem> get recentItems => _queueRepository.recentItems();

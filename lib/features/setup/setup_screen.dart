@@ -1,7 +1,6 @@
 import 'package:eventpics_folder_uploader/features/free_storage_text.dart';
 import 'package:eventpics_folder_uploader/app/app_controller.dart';
 import 'package:eventpics_folder_uploader/core/settings/app_settings.dart';
-import 'package:eventpics_folder_uploader/core/uploader/eventpics_api_client.dart';
 import 'package:eventpics_folder_uploader/core/uploader/eventpics_models.dart';
 import 'package:eventpics_folder_uploader/features/status/start_watching.dart';
 import 'package:dio/dio.dart';
@@ -24,8 +23,6 @@ class SetupScreen extends StatefulWidget {
 }
 
 class _SetupScreenState extends State<SetupScreen> {
-  final _apiClient = EventpicsApiClient();
-
   final _apiKeyController = TextEditingController();
   final _linkIdController = TextEditingController();
 
@@ -102,7 +99,7 @@ class _SetupScreenState extends State<SetupScreen> {
     });
 
     try {
-      final events = await _apiClient.fetchEventsAndAlbums(apiKey: apiKey);
+      final events = await widget.controller.apiClient.fetchEventsAndAlbums(apiKey: apiKey);
       widget.controller.updateFreeBytes(events);
       setState(() {
         _events = events;

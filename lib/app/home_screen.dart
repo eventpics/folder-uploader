@@ -5,8 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:eventpics_folder_uploader/l10n/app_localizations.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, required this.onLocaleChanged});
+  const HomeScreen({super.key, this.controller, required this.onLocaleChanged});
 
+  final AppController? controller;
   final ValueChanged<Locale?> onLocaleChanged;
 
   @override
@@ -14,7 +15,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final AppController _controller = AppController();
+  late final AppController _controller = widget.controller ?? AppController();
   late final StatusScreen _statusScreen;
 
   @override

@@ -1,3 +1,4 @@
+import 'package:eventpics_folder_uploader/app/app_controller.dart';
 import 'package:eventpics_folder_uploader/app/home_screen.dart';
 import 'package:eventpics_folder_uploader/app_constants.dart';
 import 'package:flutter/material.dart';
@@ -5,7 +6,10 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:eventpics_folder_uploader/l10n/app_localizations.dart';
 
 class EventpicsApp extends StatefulWidget {
-  const EventpicsApp({super.key});
+  const EventpicsApp({super.key, this.controller});
+
+  /// Only the store screenshots pass their own.
+  final AppController? controller;
 
   @override
   State<EventpicsApp> createState() => _EventpicsAppState();
@@ -33,7 +37,7 @@ class _EventpicsAppState extends State<EventpicsApp> {
         GlobalCupertinoLocalizations.delegate,
       ],
       theme: _lightTheme,
-      home: HomeScreen(onLocaleChanged: _setLocale),
+      home: HomeScreen(controller: widget.controller, onLocaleChanged: _setLocale),
     );
   }
 
