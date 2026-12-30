@@ -11,9 +11,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Writes the pictures for the Mac App Store (2560 x 1600) in all languages. It shows the real app
-/// with an example event, on a Mac because of the system font:
+/// Writes the store pictures in all languages: the real app with an example event, in a drawn window.
+/// On a Mac for the Mac App Store (2560 x 1600), on Windows for the Microsoft Store (2560 x 1440),
+/// because each needs the font of its system. GitHub does the latter: store-screenshots.yml.
 /// SHOTS=<folder> flutter test --update-goldens tool/store_screenshots_test.dart
+final _windows = Platform.isWindows;
+
 const _gb = 1024 * 1024 * 1024;
 
 /// Event, second event, album, folder.
@@ -63,7 +66,9 @@ class _ExampleController extends AppController {
   int? get freeBytes => 21 * _gb;
   @override
   AppSettings get settings => AppSettings(
-    watchFolder: '/Users/emma/Pictures/${_texts[language]!.$4}',
+    watchFolder: _windows
+        ? 'C:\\Users\\emma\\Pictures\\${_texts[language]!.$4}'
+        : '/Users/emma/Pictures/${_texts[language]!.$4}',
     apiKey: 'example-key-example-7f3a',
     linkId: 'A',
     eventTitle: _texts[language]!.$1,
@@ -103,8 +108,8 @@ class _Window extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const size = Size(1120, 736);
-    const bar = 28.0;
+    final size = Size(1120, _windows ? 656 : 736);
+    final bar = _windows ? 32.0 : 28.0;
     return Directionality(
       textDirection: TextDirection.ltr,
       child: DecoratedBox(
@@ -121,8 +126,8 @@ class _Window extends StatelessWidget {
             height: size.height,
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              color: const Color(0xFFECECEC),
-              borderRadius: BorderRadius.circular(12),
+              color: _windows ? const Color(0xFFF3F3F3) : const Color(0xFFECECEC),
+              borderRadius: BorderRadius.circular(_windows ? 8 : 12),
               boxShadow: const [
                 BoxShadow(color: Color(0x55000000), blurRadius: 40, offset: Offset(0, 16)),
               ],
@@ -131,18 +136,7 @@ class _Window extends StatelessWidget {
               children: [
                 SizedBox(
                   height: bar,
-                  child: Row(
-                    children: [
-                      const SizedBox(width: 10),
-                      for (final color in const [0xFFFF5F57, 0xFFFEBC2E, 0xFF28C840])
-                        Container(
-                          width: 12,
-                          height: 12,
-                          margin: const EdgeInsets.only(right: 8),
-                          decoration: BoxDecoration(color: Color(color), shape: BoxShape.circle),
-                        ),
-                    ],
-                  ),
+                  child: _windows ? const _WindowsTitleBar() : const _MacTitleBar(),
                 ),
                 Expanded(
                   child: MediaQuery(
@@ -159,14 +153,57 @@ class _Window extends StatelessWidget {
   }
 }
 
+class _MacTitleBar extends StatelessWidget {
+  const _MacTitleBar();
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        const SizedBox(width: 10),
+        for (final color in const [0xFFFF5F57, 0xFFFEBC2E, 0xFF28C840])
+          Container(
+            width: 12,
+            height: 12,
+            margin: const EdgeInsets.only(right: 8),
+            decoration: BoxDecoration(color: Color(color), shape: BoxShape.circle),
+          ),
+      ],
+    );
+  }
+}
+
+class _WindowsTitleBar extends StatelessWidget {
+  const _WindowsTitleBar();
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        const SizedBox(width: 10),
+        Image.asset('assets/app_icon.png', width: 16, height: 16),
+        const SizedBox(width: 8),
+        const Expanded(
+          child: Text(
+            'EventPics Folder Uploader',
+            style: TextStyle(fontFamily: 'Segoe UI', fontSize: 12, color: Colors.black),
+          ),
+        ),
+        for (final icon in const [Icons.remove, Icons.crop_square, Icons.close])
+          SizedBox(width: 46, child: Icon(icon, size: 14, color: Colors.black)),
+      ],
+    );
+  }
+}
+
 void main() {
   final shots = Platform.environment['SHOTS'];
 
   testWidgets('store screenshots', (tester) async {
-    debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+    debugDefaultTargetPlatformOverride = _windows ? TargetPlatform.windows : TargetPlatform.macOS;
     debugDisableShadows = false;
     WidgetsApp.debugAllowBannerOverride = false;
-    tester.view.physicalSize = const Size(2560, 1600);
+    tester.view.physicalSize = Size(2560, _windows ? 1440 : 1600);
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
@@ -176,17 +213,25 @@ void main() {
 
     final icons =
         '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf';
-    for (final (family, file) in [
-      ('.AppleSystemUIFont', '/System/Library/Fonts/SFNS.ttf'),
-      ('MaterialIcons', icons),
+    for (final (family, files) in [
+      if (_windows)
+        ('Segoe UI', [
+          for (final name in ['segoeui', 'seguisb', 'segoeuib']) 'C:\\Windows\\Fonts\\$name.ttf',
+        ])
+      else
+        ('.AppleSystemUIFont', ['/System/Library/Fonts/SFNS.ttf']),
+      ('MaterialIcons', [icons]),
     ]) {
-      final bytes = File(file).readAsBytesSync();
-      await (FontLoader(family)..addFont(Future.value(ByteData.sublistView(bytes)))).load();
+      final loader = FontLoader(family);
+      for (final file in files) {
+        loader.addFont(Future.value(ByteData.sublistView(File(file).readAsBytesSync())));
+      }
+      await loader.load();
     }
 
     Future<void> shoot(String name) async {
       await tester.pumpAndSettle();
-      await expectLater(find.byType(_Window), matchesGoldenFile('$shots/$name.png'));
+      await expectLater(find.byType(_Window), matchesGoldenFile(File('$shots/$name.png').absolute.uri));
     }
 
     for (final language in _texts.keys) {
@@ -194,6 +239,13 @@ void main() {
         _Window(
           key: ValueKey(language),
           child: EventpicsApp(controller: _ExampleController(language)),
+        ),
+      );
+      // Pictures are only decoded outside of the fake time of the test.
+      await tester.runAsync(
+        () => precacheImage(
+          const AssetImage('assets/app_icon.png'),
+          tester.element(find.byType(_Window)),
         ),
       );
       await shoot('${language}_1');
