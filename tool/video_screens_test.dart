@@ -16,14 +16,17 @@ import 'package:flutter_test/flutter_test.dart';
 /// SHOTS=<folder> flutter test --update-goldens tool/video_screens_test.dart
 const _gb = 1024 * 1024 * 1024;
 
+/// The couples of the QR cards that the video shows in each language.
+const _users = {'en': 'emma', 'de': 'anna', 'es': 'lucia', 'fr': 'chloe', 'it': 'giulia', 'pt': 'ines'};
+
 /// Event, album, folder.
 const _texts = {
   'en': ("Emma & Liam's Wedding", 'Photo booth', 'Photo Booth'),
-  'de': ('Hochzeit Emma & Liam', 'Fotobox', 'Fotobox'),
-  'es': ('Boda de Emma y Liam', 'Fotomatón', 'Fotomatón'),
-  'fr': ('Mariage d’Emma et Liam', 'Photobooth', 'Photobooth'),
-  'it': ('Matrimonio di Emma e Liam', 'Photobooth', 'Photobooth'),
-  'pt': ('Casamento da Emma e do Liam', 'Cabine de fotos', 'Cabine de fotos'),
+  'de': ('Hochzeit Anna & Leo', 'Fotobox', 'Fotobox'),
+  'es': ('Boda de Lucía y Pablo', 'Fotomatón', 'Fotomatón'),
+  'fr': ('Mariage de Chloé et Hugo', 'Photobooth', 'Photobooth'),
+  'it': ('Matrimonio di Giulia e Marco', 'Photobooth', 'Photobooth'),
+  'pt': ('Casamento da Inês e do Tiago', 'Cabine de fotos', 'Cabine de fotos'),
 };
 
 const _files = 5;
@@ -68,7 +71,7 @@ class _Controller extends AppController {
   int? get freeBytes => 21 * _gb;
   @override
   AppSettings get settings => AppSettings(
-    watchFolder: step >= 1 ? '/Users/emma/Pictures/${_texts[language]!.$3}' : null,
+    watchFolder: step >= 1 ? '/Users/${_users[language]}/Pictures/${_texts[language]!.$3}' : null,
     apiKey: step >= 2 ? 'example-key-example-7f3a' : null,
     linkId: step >= 3 ? 'A' : null,
     eventTitle: _texts[language]!.$1,
